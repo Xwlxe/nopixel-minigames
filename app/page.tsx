@@ -23,7 +23,7 @@ const puzzles = [
   {
     href: "/puzzles/roof-running",
     img: "/puzzles/roof-running.png?v=3",
-    title: "oof Running",
+    title: "Roof Running",
     alt: "NoPixel 4.0 Roof Running minigame — colour tile-clearing board puzzle trainer",
     description:
       "Replica of the Roof Running hack that is triggered when robbing AC-Units on NoPixel 4.0",
@@ -31,7 +31,7 @@ const puzzles = [
   {
     href: "/puzzles/laundromat",
     img: "/puzzles/laundromat.png?v=3",
-    title: "Laundromat",
+    title: "aundromat",
     alt: "NoPixel 4.0 Laundromat safe hack — rotating colour-match lock trainer",
     description:
       "Replica of the Laundromat hack that is triggered when robbing the safe inside the south-side Laundromat on NoPixel 4.0",
