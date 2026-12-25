@@ -23,7 +23,7 @@ const puzzles = [
   {
     href: "/puzzles/roof-running",
     img: "/puzzles/roof-running.png?v=3",
-    title: "Roof Running",
+    title: "oof Running",
     alt: "NoPixel 4.0 Roof Running minigame — colour tile-clearing board puzzle trainer",
     description:
       "Replica of the Roof Running hack that is triggered when robbing AC-Units on NoPixel 4.0",
