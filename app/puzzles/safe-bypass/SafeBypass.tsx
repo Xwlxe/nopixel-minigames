@@ -44,7 +44,7 @@ export default function SafeBypass() {
     setRound(1);
     setTarget(firstLetter);
     setRemaining(ROUND_TIME_MS);
-    setMessage('Round 1 of 8 — press the matching letter.');
+    setMessage(`Round 1 of ${TOTAL_ROUNDS} — press the matching letter.`);
   }, []);
 
   const pressLetter = useCallback((letter: string) => {
@@ -61,7 +61,7 @@ export default function SafeBypass() {
       phaseRef.current = 'won';
       setPhase('won');
       setRemaining(0);
-      setMessage('All 8 keys matched. Bypass complete.');
+      setMessage(`All ${TOTAL_ROUNDS} keys matched. Bypass complete.`);
       return;
     }
     const nextRound = roundRef.current + 1;
@@ -138,7 +138,7 @@ export default function SafeBypass() {
         <div className={styles.progressSegments} aria-label={`Progress: ${completedRounds} of ${TOTAL_ROUNDS} keys`}>
           {Array.from({ length: TOTAL_ROUNDS }, (_, index) => <span key={index} className={`${styles.segment} ${index < completedRounds ? styles.segmentDone : ''}`} />)}
         </div>
-        <p className={styles.hint}><span className={styles.hintKey}>A–Z</span> Use your keyboard or tap the letter buttons · 2 seconds per key · 6 rounds</p>
+        <p className={styles.hint}><span className={styles.hintKey}>A–Z</span> Use your keyboard or tap the letter buttons · {ROUND_TIME_MS / 1000} seconds per key · {TOTAL_ROUNDS} rounds</p>
       </section>
     </ReferenceGameFrame>
   );
