@@ -1,8 +1,8 @@
 import Icon from '@mdi/react';
 import { mdiFuse, mdiWashingMachine } from '@mdi/js';
-import { Blocks, Brain, Key, Wrench, Keyboard, Fingerprint, Wifi } from 'lucide-react';
+import { Activity, Blocks, Brain, Key, Wrench, Keyboard, Fingerprint, Wifi } from 'lucide-react';
 
-export type GameType = 'thermite' | 'lockpick' | 'pincracker' | 'laundromat' | 'roof-running' | 'repair-kit' | 'word-memory' | 'chopping' | 'smoke-crack';
+export type GameType = 'thermite' | 'lockpick' | 'pincracker' | 'laundromat' | 'roof-running' | 'repair-kit' | 'word-memory' | 'chopping' | 'safe-frequency' | 'safe-bypass' | 'register-pattern' | 'alarm-code-dump' | 'smoke-crack';
 
 interface GameConfig {
   name: string;
@@ -97,6 +97,42 @@ export const gameConfigs: Record<GameType, GameConfig> = {
     gradientFrom: '#54FFA4',
     gradientTo: '#45E894',
     tailwindGradient: 'from-[#54FFA4] to-[#45e894]',
+  },
+  'safe-frequency': {
+    name: 'Safe — Frequency',
+    iconType: 'lucide',
+    IconComponent: Activity,
+    color: 'text-sky-400',
+    gradientFrom: '#38BDF8',
+    gradientTo: '#60A5FA',
+    tailwindGradient: 'from-sky-400 to-blue-400',
+  },
+  'safe-bypass': {
+    name: 'Safe — Bypass',
+    iconType: 'lucide',
+    IconComponent: Key,
+    color: 'text-orange-400',
+    gradientFrom: '#FB923C',
+    gradientTo: '#F97316',
+    tailwindGradient: 'from-orange-400 to-orange-600',
+  },
+  'register-pattern': {
+    name: 'Register — Pattern',
+    iconType: 'lucide',
+    IconComponent: Blocks,
+    color: 'text-emerald-400',
+    gradientFrom: '#34D399',
+    gradientTo: '#10B981',
+    tailwindGradient: 'from-emerald-400 to-emerald-600',
+  },
+  'alarm-code-dump': {
+    name: 'Alarm — Code Dump',
+    iconType: 'lucide',
+    IconComponent: Keyboard,
+    color: 'text-red-400',
+    gradientFrom: '#F87171',
+    gradientTo: '#FB923C',
+    tailwindGradient: 'from-red-400 to-orange-400',
   },
 };
 
