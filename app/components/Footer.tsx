@@ -27,6 +27,7 @@ export default function Footer() {
               <li><Link href="/puzzles/word-memory" className="text-gray-400 hover:text-[#54FFA4] transition-colors">Word Memory</Link></li>
               <li><Link href="/puzzles/chopping" className="text-gray-400 hover:text-[#54FFA4] transition-colors">Chopping</Link></li>
               <li><Link href="/puzzles/repair-kit" className="text-gray-400 hover:text-[#54FFA4] transition-colors">Repair Kit</Link></li>
+              <li><Link href="/puzzles/smoke-crack" className="text-gray-400 hover:text-[#54FFA4] transition-colors">SmokeCrack</Link></li>
             </ul>
           </div>
 
