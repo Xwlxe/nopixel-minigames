@@ -256,6 +256,10 @@ export default function NavigationMenu() {
     { name: gameConfigs['word-memory'].name, path: '/puzzles/word-memory', gameKey: 'word-memory' as GameType, color: gameConfigs['word-memory'].color },
     { name: gameConfigs.chopping.name, path: '/puzzles/chopping', gameKey: 'chopping' as GameType, color: gameConfigs.chopping.color },
     { name: gameConfigs.pincracker.name, path: '/puzzles/pincracker', gameKey: 'pincracker' as GameType, color: gameConfigs.pincracker.color },
+    { name: gameConfigs['safe-frequency'].name, path: '/puzzles/safe-frequency', gameKey: 'safe-frequency' as GameType, color: gameConfigs['safe-frequency'].color },
+    { name: gameConfigs['safe-bypass'].name, path: '/puzzles/safe-bypass', gameKey: 'safe-bypass' as GameType, color: gameConfigs['safe-bypass'].color },
+    { name: gameConfigs['register-pattern'].name, path: '/puzzles/register-pattern', gameKey: 'register-pattern' as GameType, color: gameConfigs['register-pattern'].color },
+    { name: gameConfigs['alarm-code-dump'].name, path: '/puzzles/alarm-code-dump', gameKey: 'alarm-code-dump' as GameType, color: gameConfigs['alarm-code-dump'].color },
     { name: gameConfigs['smoke-crack'].name, path: '/puzzles/smoke-crack', gameKey: 'smoke-crack' as GameType, color: gameConfigs['smoke-crack'].color },
   ];
 

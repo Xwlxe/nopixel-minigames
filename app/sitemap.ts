@@ -19,10 +19,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "word-memory",
     "chopping",
     "pincracker",
+    "safe-frequency",
+    "safe-bypass",
+    "register-pattern",
+    "alarm-code-dump",
     "smoke-crack",
   ];
 
-  const guideGames = minigames.filter((game) => game !== "smoke-crack");
+  const guideOnlyGames = new Set(["smoke-crack", "safe-frequency", "safe-bypass", "register-pattern", "alarm-code-dump"]);
+  const guideGames = minigames.filter((game) => !guideOnlyGames.has(game));
 
   // Generate sitemap entries for each minigame
   const minigameUrls = minigames.map((game) => ({
