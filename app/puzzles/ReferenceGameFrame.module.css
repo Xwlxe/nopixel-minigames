@@ -1,0 +1,59 @@
+.frame {
+  width: min(100%, 700px);
+  overflow: hidden;
+  border: 1px solid rgba(81, 116, 145, .38);
+  border-radius: 16px;
+  background: linear-gradient(155deg, #0b1726 0%, #08121e 75%);
+  color: #e8f0f8;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .32);
+}
+
+.header {
+  padding: 19px 22px 17px;
+  border-bottom: 1px solid rgba(90, 126, 153, .25);
+  background: linear-gradient(110deg, rgba(16, 34, 51, .88), rgba(10, 23, 36, .94));
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 7px;
+  color: #54ffa4;
+  font: 800 10px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.brandDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #54ffa4;
+  box-shadow: 0 0 12px rgba(84, 255, 164, .55);
+}
+
+.title {
+  margin: 0;
+  color: #f2f6fb;
+  font-size: clamp(23px, 5vw, 29px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: #9aaec0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.body {
+  padding: clamp(14px, 3vw, 26px);
+}
+
+@media (max-width: 520px) {
+  .header { padding: 17px 16px 15px; }
+  .body { padding: 12px; }
+}
