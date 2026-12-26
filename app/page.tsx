@@ -72,9 +72,17 @@ const puzzles = [
     href: "/puzzles/pincracker",
     img: "/puzzles/pincracker.png?v=3",
     title: "PinCracker",
-    alt: "NoPixel 4.0 PinCracker hack — Mastermind-style PIN deduction trainer",
+    alt: "NoPixel 4.0 PinCracker hack — Mastermind-style PIN deduction puzzle trainer",
     description:
       "Replica of the PinCracker hack that is triggered when hacking the Maze Bank on NoPixel 4.0",
+  },
+  {
+    href: "/puzzles/smoke-crack",
+    img: "/puzzles/smoke-crack.svg",
+    title: "SmokeCrack",
+    alt: "SmokeCrack timed alphanumeric sequence practice minigame",
+    description:
+      "Practice the timed sequence challenge with three difficulty profiles in a browser-only simulation",
   },
 ] as const;
 
@@ -137,7 +145,7 @@ export default function Home() {
             "@type": "WebApplication",
             name: "NoPixel Hacking Simulator",
             description:
-              "Free practice simulator for NoPixel 4.0 GTA RP hacking minigames including Thermite, Lockpick, Laundromat, Roof Running, Word Memory, and more.",
+              "Free practice simulator for NoPixel 4.0 GTA RP minigames including Thermite, Lockpick, Laundromat, Roof Running, Word Memory, SmokeCrack, and more.",
             url: "https://nphacks.net",
             applicationCategory: "GameApplication",
             operatingSystem: "Web Browser",
@@ -156,6 +164,7 @@ export default function Home() {
               "PinCracker Practice",
               "Chopping Minigame",
               "RepairKit Simulator",
+              "SmokeCrack Sequence Practice",
               "Global Leaderboards",
               "Progress Tracking",
             ],
