@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — الثرمايت: لعبة تركيب/توصيل عناصر على شبكة؛ الاختيارات تغيّر اللوحة، ويحسب المحرك نجاح المسار أو فشله مع مراعاة شروط الوقت إن وجدت. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import Thermite from "@/app/puzzles/thermite/Thermite";

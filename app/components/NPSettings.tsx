@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور NPSettings ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import {ChangeEventHandler, FC, ReactNode} from "react";
 
 import React from 'react';

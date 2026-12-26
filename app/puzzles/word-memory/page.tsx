@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — ذاكرة الكلمات: تحدي تذكر الكلمات: الإجابة تحدد هل شوهدت الكلمة من قبل، وكل إجابة صحيحة تقدم المؤشر؛ إجابة خاطئة أو انتهاء الوقت خسارة، وإكمال التسلسل فوز. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import WordMemory from "@/app/puzzles/word-memory/WordMemory";

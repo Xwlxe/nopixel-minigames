@@ -1,3 +1,5 @@
+// مسار سجل المباريات الحديثة: يعرض السجل أو يقبل نتيجة مباراة بعد التحقق من الحقول وتقييد قيمها ومعدل الإرسال.
+// الإرسال من المضيف ليس إثباتًا تشفيريًا لنتيجة المباراة؛ تُعامل البيانات وفق حدود الثقة المبيّنة في منطق المسار.
 import { NextResponse, type NextRequest } from 'next/server';
 import { listRecentMatches, recordRecentMatch } from '@/lib/lobby/recentMatches';
 import { checkRateLimit } from '@/lib/rateLimit';

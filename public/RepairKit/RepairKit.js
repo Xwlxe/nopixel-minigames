@@ -68,3 +68,4 @@ document.addEventListener('keydown', handleKeyPress);
 document.addEventListener('DOMContentLoaded', (event) => {
     startGame();
 });
+// لعبة إصلاح المركبة: واجهتها ومنطق تفاعلها.

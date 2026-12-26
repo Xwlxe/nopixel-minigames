@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يعرض حالة الضيف أو الحساب الموثق وقائمة الملف الشخصي؛ يعيد المستخدم لمسار الصفحة الحالية عند بدء Discord OAuth، ويربط الاختصارات بالواجهة مع إدارة التركيز والإغلاق خارج القائمة.
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';

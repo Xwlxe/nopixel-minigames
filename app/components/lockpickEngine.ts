@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور lockpickEngine ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import type { GameEngine } from '@/app/game/types';
 
 export type RingColor = 'red' | 'yellow' | 'blue';

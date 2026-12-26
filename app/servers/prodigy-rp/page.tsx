@@ -1,3 +1,4 @@
+// تعرض معلومات خادم Prodigy RP؛ المحتوى الثابت يعرّف الخادم وخصائصه.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, ArrowRight, Key, Zap, Wrench, Keyboard, Blocks, Server, Car, ShieldCheck, Gamepad2, BookOpen } from 'lucide-react';
 import Link from 'next/link';

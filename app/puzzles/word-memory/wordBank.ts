@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — ذاكرة الكلمات: تحدي تذكر الكلمات: الإجابة تحدد هل شوهدت الكلمة من قبل، وكل إجابة صحيحة تقدم المؤشر؛ إجابة خاطئة أو انتهاء الوقت خسارة، وإكمال التسلسل فوز. هذا الملف يعرّف بيانات أو أدوات مساعدة تستخدمها الواجهة أو المحرك؛ قد تؤثر القيم الثابتة وطريقة اختيارها في شكل الجولة.
 // A fixed pool of common, distinct words. The Word Memory engine samples from
 // this via its injected rng, so word generation is deterministic and replayable.
 export const WORD_BANK: string[] = [

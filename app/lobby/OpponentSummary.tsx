@@ -1,5 +1,6 @@
 'use client';
 
+// مكوّن عرض موجز نتيجة الخصم والتقدم؛ يستقبل القيم المنسقة من الأب ولا ينفذ تخزينًا أو تحقق صلاحيات.
 import type { GameOutcome } from '@/app/game/types';
 
 interface OpponentSummaryProps {

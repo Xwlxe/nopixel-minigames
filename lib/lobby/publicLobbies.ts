@@ -1,3 +1,5 @@
+// خدمة تسجيل اللوبيات العامة واسترجاع القابل منها للانضمام وحذف الإدراج.
+// تقيّد الحذف بهوية المضيف وتستخدم كتابة قاعدة البيانات؛ عمليات upsert تجعل سجل الإدراج قابلًا للتحديث.
 import { Collection, Db } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import type { GameType } from '@/interfaces/user';

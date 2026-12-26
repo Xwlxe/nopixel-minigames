@@ -1,3 +1,4 @@
+// يوفّر تخطيطًا مشتركًا لصفحات الملفات الشخصية.
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

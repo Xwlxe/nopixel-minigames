@@ -1,3 +1,5 @@
+// عميل تكامل Discord لتبادل رمز OAuth وجلب هوية المستخدم وإبطال الرمز عند الخروج.
+// تُستخدم بيانات الاعتماد داخل الخادم فقط؛ فشل المزود يعاد للطبقة المستدعية لمعالجته.
 import { DiscordUser, DiscordTokenResponse } from '@/interfaces/user';
 import { getDiscordRedirectUri } from './config';
 

@@ -358,3 +358,4 @@ export default function LockPickPuzzle(rings, seconds) {
         document.querySelectorAll("svg circle.position-circle").forEach((element) => setCircleSize(element));
     });
 }
+// منطق تحدي فتح القفل ومزامنة نسخته المخصصة للمتصفح.

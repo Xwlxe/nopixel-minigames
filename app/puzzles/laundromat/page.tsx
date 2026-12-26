@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — مغسلة السيارات: نسخة أصعب من قفل الحلقات الدوارة: خمس مراحل خلال 12 ثانية؛ تدوير الحلقة النشطة ثم تأكيد المحاذاة، وأي تأكيد خاطئ أو انتهاء الوقت ينهي المحاولة. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import Laundromat from "@/app/puzzles/laundromat/Laundromat";

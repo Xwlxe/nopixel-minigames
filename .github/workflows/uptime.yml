@@ -59,3 +59,4 @@ jobs:
       - name: Fail run when down (visible in Actions history)
         if: steps.check.outputs.status == 'down'
         run: exit 1
+# سير عمل GitHub لفحوصات توافر الخدمة.

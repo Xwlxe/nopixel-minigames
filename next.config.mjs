@@ -108,3 +108,4 @@ export default withSentryConfig(nextConfig, {
   // skip them entirely so no source maps are ever served to users.
   sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
 });
+// وظيفة هذا الملف: next.config.mjs ضمن المشروع.

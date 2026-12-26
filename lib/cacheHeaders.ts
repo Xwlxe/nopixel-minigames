@@ -1,3 +1,5 @@
+// مساعد لضبط ترويسات التخزين المؤقت لاستجابات القراءة وفق مدة يحددها المستدعي.
+// لا ينبغي تطبيق التخزين العام على استجابة تحمل بيانات جلسة خاصة.
 // Shared-cache headers for public, read-only GETs that return the same payload
 // to everyone. Collapses repeated client polls into one origin hit per `s`
 // seconds at the CDN edge (the origin is skipped entirely on a cache hit),

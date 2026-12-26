@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور usePersistentState ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useState } from "react";
 
 export default function usePersistantState<T>(

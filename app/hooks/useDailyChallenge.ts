@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور useDailyChallenge ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useState } from 'react';
 
 export interface DailyChallenge {

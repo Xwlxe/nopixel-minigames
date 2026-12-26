@@ -1,3 +1,5 @@
+// مسار بدء OAuth مع Discord؛ يهيئ عنوان العودة الآمن وحالة الطلب ثم يوجّه المتصفح إلى مزود الهوية.
+// التحقق اللاحق وإنشاء الجلسة مسؤولية مسار callback، ولا تمنح هذه الخطوة وحدها صلاحية دخول.
 import { NextRequest, NextResponse } from 'next/server';
 import { getDiscordAuthUrl } from '@/lib/auth/discord';
 import { getSessionSecret, safeReturnTo } from '@/lib/auth/config';

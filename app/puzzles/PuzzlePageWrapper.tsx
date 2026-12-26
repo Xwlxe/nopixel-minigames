@@ -1,3 +1,4 @@
+// توثيق: يوازن الأعمدة الجانبية لتبقى اللعبة في المنتصف، ويخصص السكة اليمنى للإعلان؛ يحتفظ بمساحة أسفل الشاشة لتجنب تغطية الإعلان للوحة.
 import { Suspense } from 'react';
 import GameAdRail from '@/app/components/GameAdRail';
 

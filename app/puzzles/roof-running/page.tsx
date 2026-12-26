@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — الجري فوق الأسطح: لعبة توقيت/حركة عبر مراحل؛ المدخلات تغيّر الحالة والتقدم، ويُحسم النجاح بإنجاز المسار ضمن الزمن وتُحسم الخسارة بالإخفاق أو التأخر. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import RoofRunning from "@/app/puzzles/roof-running/RoofRunning";

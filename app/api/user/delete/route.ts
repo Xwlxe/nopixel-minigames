@@ -1,3 +1,5 @@
+// مسار حذف الحساب: يشترط جلسة صالحة، وينفذ حذف الحساب والبيانات التابعة ضمن معاملة ثم يمسح الجلسة.
+// عمليات المعاملة تسلسلية لأن MongoDB لا يدعم تنفيذ عمليات متوازية فيها؛ الفشل يؤدي إلى عدم اعتماد التغييرات مع إنهاء الجلسة دائمًا.
 import { NextResponse } from 'next/server';
 import { ObjectId } from 'mongodb';
 import clientPromise from '@/lib/mongodb';

@@ -1,5 +1,7 @@
 'use client';
 
+// عميل غرفة اللوبي: ينسق حالة المضيف/المنضم والاتصال اللحظي والرسائل واختيار المباراة ومزامنة المشاركين.
+// حالة المتصفح قابلة للتأخر أو الانقطاع؛ تعتمد موثوقية التغييرات المحمية على تحقق الخادم لا على عناصر الواجهة وحدها.
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';

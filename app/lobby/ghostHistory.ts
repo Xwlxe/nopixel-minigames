@@ -1,3 +1,4 @@
+// مساعد واجهة يحتفظ بمعرّفات الأشباح التي سبق سباقها ويتيح تسجيل السباق عبر API؛ التخزين المحلي نطاقه المتصفح.
 'use client';
 
 // Per-player "already raced" tracking for ghost mode (Option B in

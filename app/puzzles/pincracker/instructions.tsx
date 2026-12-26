@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — كاسر الدبابيس: لعبة حل لوحة دبابيس/تسلسل؛ المدخلات تحرك التقدم المرحلي، وتحدد مطابقة الحالة المطلوبة الفوز، بينما الخطأ أو انتهاء الوقت خسارة. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, Zap } from "lucide-react";
 

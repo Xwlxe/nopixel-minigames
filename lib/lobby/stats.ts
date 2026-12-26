@@ -1,3 +1,5 @@
+// خدمة عدادات إحصاءات اللوبي الدائمة؛ تحفظ الأحداث بزيادات ذرية في وثيقة تجميعية وتوفر قراءتها.
+// تقلل $inc فقدان الزيادات المتزامنة؛ لا تضمن إزالة التكرار إذا أعاد العميل إرسال الحدث.
 import { Collection, Db } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import type { GameType } from '@/interfaces/user';

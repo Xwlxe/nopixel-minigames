@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: غلاف عرض اللعبة الذي يربط المحرك بدورة الجولة وواجهة اللعب؛ ينسق الحالة والإدخالات والنتائج مع المكونات التابعة.
 import { useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import classNames from 'classnames';

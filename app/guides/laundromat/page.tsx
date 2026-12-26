@@ -1,3 +1,4 @@
+// يشرح دليل المغسلة آلية اللعبة؛ المحتوى الثابت يوضّح الخطوات والتلميحات.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, RotateCcw, RotateCw, Palette, Trophy } from 'lucide-react';
 import Icon from '@mdi/react';

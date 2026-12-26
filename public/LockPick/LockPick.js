@@ -3,3 +3,4 @@ LockPickPuzzle(4, 20);
 window.toggleSettings = toggleSettings;
 window.applySettings = applySettings;
 window.resetSettings = resetSettings;
+// واجهة لعبة فتح الأقفال وتنسيق عناصرها.

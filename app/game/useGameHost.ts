@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يدير دورة حياة جولة اللعبة: يمرر الإدخال للمحرك النقي ثم يعكس الحالة والنتيجة، ويصدر الإدخالات المقبولة للتزامن؛ المراجع تحفظ أحدث callbacks بلا إعادة إنشاء الدوال، وتحدد الوضع سياسة المؤقت وإعادة البدء.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { seededRandom } from '@/lib/lobby/seededRandom';
 import type { GameEngine, GameMode, GamePhase, GameResult } from './types';

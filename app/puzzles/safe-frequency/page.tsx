@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — تردد الخزنة: تحدي ضبط/تمييز التردد؛ مدخلات اللاعب تغيّر الحالة أو الاختيار، والفوز بتحقيق التردد المطلوب قبل نفاد الوقت. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import type { Metadata } from 'next';
 import SafeFrequency from './SafeFrequency';
 import PuzzleBackButton from '@/app/components/PuzzleBackButton';

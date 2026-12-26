@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور PuzzleBackButton ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';

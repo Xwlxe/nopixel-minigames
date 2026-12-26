@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useInterval ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 // Based on https://overreacted.io/making-setinterval-declarative-with-react-hooks/
 
 import { useEffect, useRef } from 'react';

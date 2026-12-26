@@ -1,3 +1,4 @@
+// محتوى وصفي ثابت للألعاب يستخدم في الواجهات والربط الداخلي؛ لا ينفذ استعلامات أو يغير حالة الحساب.
 // Player-facing + SEO copy rendered below each minigame (see app/puzzles/PuzzleInfo).
 // Mechanics are sourced from each game's own implementation so the descriptions
 // stay accurate. Keys match the /puzzles/[slug] route segments.

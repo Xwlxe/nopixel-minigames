@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — الجري فوق الأسطح: لعبة توقيت/حركة عبر مراحل؛ المدخلات تغيّر الحالة والتقدم، ويُحسم النجاح بإنجاز المسار ضمن الزمن وتُحسم الخسارة بالإخفاق أو التأخر. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, Zap } from "lucide-react";
 

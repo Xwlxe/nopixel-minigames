@@ -1,5 +1,6 @@
 'use client';
 
+// مكوّن عرض صورة تفاعل سريع؛ يبدأ بالمصدر الأساسي ويبدل إلى البديل عند فشل التحميل ويعيد المحاولة عند تغير الرابط.
 import { useEffect, useState } from 'react';
 
 interface EmoteImageProps {

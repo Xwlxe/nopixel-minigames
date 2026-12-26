@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useMobileGameViewport ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useCallback, useEffect, useRef, type RefObject } from 'react';
 import { useIsMobileOrTablet } from '@/app/utils/useMediaQuery';
 

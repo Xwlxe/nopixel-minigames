@@ -1,3 +1,5 @@
+// مسار إحصاءات اللوبي: GET يقرأ العدادات وPOST يسجل حدثًا بعد فحص نوع الحدث واللعبة وتحديد معدل الطلبات.
+// تُحفظ الزيادات في التخزين الدائم؛ لا يتطلب التسجيل هوية لاعب إذا كانت طبيعة المضيف تسمح بالضيف.
 import { NextResponse, type NextRequest } from 'next/server';
 import { getLobbyStats, incrementLobbyStat, type LobbyStatEvent } from '@/lib/lobby/stats';
 import { checkRateLimit } from '@/lib/rateLimit';

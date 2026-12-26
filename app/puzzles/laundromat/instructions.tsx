@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — مغسلة السيارات: نسخة أصعب من قفل الحلقات الدوارة: خمس مراحل خلال 12 ثانية؛ تدوير الحلقة النشطة ثم تأكيد المحاذاة، وأي تأكيد خاطئ أو انتهاء الوقت ينهي المحاولة. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, Eye } from "lucide-react";
 

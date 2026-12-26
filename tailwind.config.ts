@@ -258,3 +258,4 @@ const config: Config = {
   plugins: [radialGradientPlugin],
 };
 export default config;
+// إعدادات Tailwind ومصادر الفحص والسمات المستخدمة في التصميم.

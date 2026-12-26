@@ -1,3 +1,4 @@
+// يوفّر هذا التخطيط بيانات وصفية موحّدة لسجل تحديات المستخدم.
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

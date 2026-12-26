@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور LoadingContext ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 
 interface LoadingContextType {

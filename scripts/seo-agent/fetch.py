@@ -473,3 +473,4 @@ print("wrote", OUT, "(", len(json.dumps(bundle)), "bytes )")
 print("GSC queries:", bundle.get("gsc", {}).get("all_queries_count"),
       "| GA4 sessions 28d:", bundle.get("ga4", {}).get("totals_28d", {}).get("sessions"),
       "| errors:", bundle["errors"] or "none")
+# جلب البيانات اللازمة لمهمة وكيل تحسين الظهور في البحث.

@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يسجل نتيجة الجولة والتحليلات، ويرسل المكافآت إلى مسار التحدي أو الإحصاءات العادية بحسب وجود challengeId؛ لا يحفظ الإحصاءات إلا للمستخدم المسجل، ويمنع تكرار المعالجة ويوقف اللعبة أثناء الحوارات.
 import { useEffect, useRef, useState } from 'react';
 import { useUser } from '../contexts/UserContext';
 import { Zap, Trophy, Flame } from 'lucide-react';

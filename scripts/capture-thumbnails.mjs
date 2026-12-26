@@ -219,3 +219,4 @@ for (const r of results) {
 
 console.log(`\nDone in ${Date.now() - t0}ms — ${ok} ok, ${fail} fail.`);
 process.exit(fail > 0 ? 1 : 0);
+// أداة لالتقاط صور مصغرة من الصفحات لأغراض المعاينة.

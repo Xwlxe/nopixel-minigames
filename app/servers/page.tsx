@@ -1,3 +1,4 @@
+// تعرض دليل الخوادم؛ بيانات الروابط والأوصاف تساعد على استكشاف الخيارات.
 import { shareCards } from '@/lib/share-cards';
 import { Server, ArrowRight, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';

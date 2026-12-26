@@ -1,3 +1,4 @@
+// يعرض واجهة احتياطية عند تعذر عرض التطبيق؛ بيانات الخطأ تُستخدم للتشخيص وإعادة المحاولة.
 'use client';
 
 // Root-level error boundary: catches errors thrown in the root layout/template

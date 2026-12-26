@@ -1,3 +1,4 @@
+// تعرض هذه الصفحة تعريف المشروع وغايته؛ النصوص الثابتة تشرح نطاق أدوات التدريب.
 import { shareCards } from '@/lib/share-cards';
 import { Info, Target, Heart, Zap, Users, TrendingUp, Code, Globe, Gamepad2, BookOpen } from 'lucide-react';
 import type { Metadata } from 'next';

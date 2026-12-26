@@ -1,5 +1,6 @@
 "use client";
 
+// توثيق: يوفر تخطيط صفحات الألغاز وخلفيتها، ويضع المحتوى داخل حدّ أخطاء حتى يبقى التعطل محصوراً في صفحة اللعبة.
 import ErrorBoundary from "@/app/components/ErrorBoundary";
 import MediavineGameSettings from "@/app/components/MediavineGameSettings";
 

@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useSoftKeyboardInput ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 
 // The hidden field is kept padded with filler and read as a positional diff

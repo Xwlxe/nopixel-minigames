@@ -1,3 +1,4 @@
+// يعرّف إعدادات الخطوط المستخدمة لتوحيد عرض النصوص عبر الواجهات.
 import localFont from "next/font/local";
 import { Orbitron } from "next/font/google";
 

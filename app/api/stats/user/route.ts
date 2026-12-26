@@ -1,3 +1,5 @@
+// مسار قراءة إحصاءات المستخدم وسجل تحدياته؛ يجلب البيانات من قاعدة البيانات بعد ربط الطلب بحساب الجلسة أو معرّف الملف العام وفق المسار.
+// تُعاد الحقول المخصصة للعرض فقط، ولا تكشف هذه القراءة صلاحية تعديل سجل المستخدم.
 import { NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth/session';
 import clientPromise from '@/lib/mongodb';

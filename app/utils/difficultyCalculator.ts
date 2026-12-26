@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور difficultyCalculator ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 /**
  * Calculate XP multiplier based on game difficulty settings
  * Returns a multiplier between 0.5x (easiest) and 2.5x (hardest)

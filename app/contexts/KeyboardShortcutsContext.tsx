@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يجمع إعدادات الاختصارات ومُعالجاتها؛ يحمّل التفضيلات محلياً ثم يدمج إعدادات الحساب عند تسجيل الدخول، ويحفظ التغيير محلياً فوراً وبالخادم بعد مهلة. يتجاهل ضغطات الكتابة في الحقول عدا Escape.
 import React, { createContext, useContext, useEffect, useState, ReactNode, useCallback, useRef } from 'react';
 import { useUser } from './UserContext';
 

@@ -1,3 +1,4 @@
+// تعرض وسائل التواصل والمعلومات الإرشادية؛ المحتوى الثابت يوجّه المستخدم إلى قناة الدعم المناسبة.
 import { shareCards } from '@/lib/share-cards';
 import { Mail, Github, MessageSquare, Bug, Lightbulb, Shield, HelpCircle } from 'lucide-react';
 import Link from 'next/link';

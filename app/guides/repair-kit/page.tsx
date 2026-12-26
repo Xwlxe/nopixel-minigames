@@ -1,3 +1,4 @@
+// يشرح دليل عدة الإصلاح؛ المحتوى الثابت يبيّن خطوات اللعبة وطريقة التدريب.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Wrench, Zap, Brain, Trophy, Gauge, Keyboard, Hand } from 'lucide-react';
 import Link from 'next/link';

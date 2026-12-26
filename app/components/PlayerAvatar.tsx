@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور PlayerAvatar ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState } from 'react';
 import Link from 'next/link';
 import EmoteImage from '@/app/lobby/EmoteImage';

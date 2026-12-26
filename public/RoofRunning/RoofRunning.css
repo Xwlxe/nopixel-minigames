@@ -509,3 +509,4 @@ input::-webkit-slider-thumb {
   border-bottom-left-radius: 10px;
   transition: all 0.3s;
 }
+/* لعبة الجري فوق الأسطح: الواجهة ومنطق الحركة والعقبات. */

@@ -1,3 +1,4 @@
+// يشرح دليل فتح الأقفال؛ المحتوى الثابت يوضّح آلية اللعب ونصائح التدريب.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Brain, Trophy, Key, RotateCcw, RotateCw, Palette, Unlock } from 'lucide-react';
 import Link from 'next/link';

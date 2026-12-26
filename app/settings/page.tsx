@@ -1,3 +1,4 @@
+// تعرض إعدادات المستخدم؛ قيم الحالة تمثل تفضيلاته وتُحدّث من عناصر التحكم.
 'use client';
 
 import { useState, useEffect } from 'react';

@@ -1,3 +1,5 @@
+// مسار إنهاء الجلسة وإبطال رمز Discord عند توفره، ثم إعادة المتصفح إلى وجهة الموقع.
+// تعالج الاستجابة حالة الخروج ولا تكشف بيانات الاعتماد أو الرمز.
 import { NextRequest, NextResponse } from 'next/server';
 import { clearSession, getSession } from '@/lib/auth/session';
 import { revokeDiscordToken } from '@/lib/auth/discord';

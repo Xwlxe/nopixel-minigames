@@ -1,3 +1,4 @@
+// يحدد قواعد الزحف لمحركات البحث بحسب المسارات المسموح بها والمستبعدة.
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 

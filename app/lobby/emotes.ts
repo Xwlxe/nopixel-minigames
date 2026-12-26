@@ -1,3 +1,4 @@
+// تعريفات ثابتة لتفاعلات اللوبي وروابط صورها وبياناتها المرئية؛ تُستهلك من الواجهة ولا تنفذ عمليات شبكة أو كتابة.
 // Preset quick-reactions shipped over the Ably lobby channel. Each emote
 // has THREE rendering URLs: the animated WebP (for the floating bubble /
 // inline chip), a static PNG of the same Noto face (for the always-

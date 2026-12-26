@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور ContextualHint ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { X, Trophy, Sparkles } from 'lucide-react';

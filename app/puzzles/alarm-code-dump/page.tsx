@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — تفريغ رمز الإنذار: تحدي قراءة/إدخال تسلسل الرمز؛ حالة الجولة تتقدم مع المدخلات الصحيحة وتفشل عند الخطأ أو انتهاء المهلة. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import type { Metadata } from 'next';
 import AlarmCodeDump from './AlarmCodeDump';
 import PuzzleBackButton from '@/app/components/PuzzleBackButton';

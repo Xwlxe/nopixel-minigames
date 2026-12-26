@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور useDailyChallenge ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useUser } from '@/app/contexts/UserContext';

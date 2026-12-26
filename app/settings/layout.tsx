@@ -1,3 +1,4 @@
+// يوفّر إطارًا مشتركًا لصفحات إعدادات الحساب.
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 

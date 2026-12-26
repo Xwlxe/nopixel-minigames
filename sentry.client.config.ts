@@ -1,3 +1,5 @@
+// تهيئة Sentry في المتصفح لمراقبة الأخطاء مع تصفية الضجيج وتقليل البيانات المرسلة وفق الإعدادات المحددة.
+// الإرسال الإنتاجي فقط وتعطيل بيانات التعريف الشخصية يحدان نطاق القياس؛ لا تُستخدم هذه الوحدة لإدارة جلسة المستخدم.
 // Sentry browser SDK — error monitoring only. No Session Replay (Microsoft
 // Clarity owns replay/heatmaps), kept lean to protect the client bundle + INP.
 import * as Sentry from '@sentry/nextjs';

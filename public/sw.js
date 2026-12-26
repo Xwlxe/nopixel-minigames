@@ -18,3 +18,4 @@ self.addEventListener('fetch', (event) => {
   // Let requests pass through normally
   // Add caching strategy here if needed for offline support
 });
+// وظيفة هذا الملف: sw.js ضمن المشروع.

@@ -111,3 +111,4 @@ export class AudioPlayer {
 export const checkBeepPlayer = new AudioPlayer("/audio/check-beep.mp3");
 export const timerBeepPlayer = new AudioPlayer("/audio/timer-beep.mp3");
 export const successPlayer = new AudioPlayer("/audio/success.mp3");
+// إدارة تشغيل المؤثرات الصوتية والتحكم بها داخل اللعبة.

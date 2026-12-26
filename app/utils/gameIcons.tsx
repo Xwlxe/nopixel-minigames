@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور gameIcons ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import Icon from '@mdi/react';
 import { mdiFuse, mdiWashingMachine } from '@mdi/js';
 import { Activity, Blocks, Brain, Key, Wrench, Keyboard, Fingerprint, Wifi } from 'lucide-react';

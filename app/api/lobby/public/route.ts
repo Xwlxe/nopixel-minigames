@@ -1,3 +1,5 @@
+// مسار فهرسة اللوبيات العامة أو تسجيلها/إزالتها؛ يتحقق من رمز اللوبي وهوية المضيف عند إجراء تغيير.
+// القوائم قابلة للتخزين المؤقت لفترة قصيرة، أما التعديل فيُحصر بمالك اللوبي وتحدّه حماية معدل الطلبات عند انطباقها.
 import { NextResponse, type NextRequest } from 'next/server';
 import { getSession } from '@/lib/auth/session';
 import { isValidLobbyCode } from '@/lib/lobby/code';

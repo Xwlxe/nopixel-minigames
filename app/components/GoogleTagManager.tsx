@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور GoogleTagManager ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import Script from 'next/script';
 
 interface GoogleTagManagerProps {

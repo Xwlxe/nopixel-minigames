@@ -1,3 +1,5 @@
+// مسار قراءة/تحديث جلسة المستخدم؛ يعيد بيانات حديثة من التخزين، وقد يتعامل مع جلسة الضيف وفق معرّف الجهاز الوارد.
+// تُستخدم هوية الجلسة لتحديد الحساب، ولا يُعد معرّف العميل وحده إثباتًا لهوية حساب موثّق.
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession, updateSession, createSessionToken, setSessionCookie } from '@/lib/auth/session';
 import clientPromise from '@/lib/mongodb';

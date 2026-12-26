@@ -1,3 +1,5 @@
+// مسار قراءة ترتيب اللاعبين أو رتبة مستخدم بعينه؛ يحول معاملات الصفحة والنوع إلى استعلامات قراءة ويعيد بيانات العرض فقط.
+// النتائج عامة ولا تمنح حق تعديل بيانات المستخدم؛ يتوقف الترتيب على لقطة قاعدة البيانات وقت تنفيذ الاستعلام.
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth/session";
 import clientPromise from "@/lib/mongodb";

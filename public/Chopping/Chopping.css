@@ -512,3 +512,4 @@ input::-webkit-slider-thumb {
   border-bottom-left-radius: 10px;
   transition: all 0.3s;
 }
+/* منطق لعبة التقطيع الصغيرة والتحكم في تفاعل اللاعب مع عناصرها. */

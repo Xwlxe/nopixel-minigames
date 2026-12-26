@@ -1,5 +1,7 @@
 'use client';
 
+// محوّل عرض المباراة: يختار واجهة اللعبة والملخص/المشاهدة المناسبة اعتمادًا على نوع اللعبة ونتيجتها ومدخلات التزامن.
+// يعرض الحالة المستلمة ولا يمثل بذاته مصدرًا موثوقًا لتسجيل نتيجة أو منح صلاحية.
 import Link from 'next/link';
 import type { GameType } from '@/interfaces/user';
 import type { GameResult } from '@/app/game/types';

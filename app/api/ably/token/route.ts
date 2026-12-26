@@ -1,3 +1,5 @@
+// مسار إصدار تفويض Ably لقناة لوبي بعد التحقق من اسم القناة والجلسة أو هوية الضيف ومعدل الطلبات.
+// يقتصر الرمز على نطاق القناة المسموح؛ لا ينبغي تفسير امتلاك تفويض قناة بأنه صلاحية على بيانات الحساب.
 import { NextResponse, type NextRequest } from 'next/server';
 import * as Ably from 'ably';
 import { SignJWT, jwtVerify } from 'jose';

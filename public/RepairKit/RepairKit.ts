@@ -1,3 +1,4 @@
+// لعبة إصلاح المركبة: واجهتها ومنطق تفاعلها.
 let timerIntervalVar: NodeJS.Timeout | null = null;
 let eKeyPressed = false;
 let slotPosition = 0;

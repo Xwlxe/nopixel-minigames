@@ -1,5 +1,7 @@
 'use client';
 
+// عميل سباق شبح: يجلب التسجيل ويزامن تشغيله مع حالة اللاعب ويعرض بدء/اكتمال الجولة ويرسل أثر السباق عند الحاجة.
+// الإشارات العميلية قد تتكرر أو تفشل مع الشبكة؛ مسار التسجيل يتحقق ويحد المعدل ولا يعد الإرسال إثباتًا مستقلاً للنتيجة.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';

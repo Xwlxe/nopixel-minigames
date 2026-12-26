@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — نمط التسجيل: تحدي تذكر نمط متتابع ثم إعادة إدخاله؛ تتقدم الجولة عند مطابقة الخطوة الحالية وتفشل عند إدخال غير مطابق أو انتهاء الوقت. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import type { Metadata } from 'next';
 import RegisterPattern from './RegisterPattern';
 import PuzzleBackButton from '@/app/components/PuzzleBackButton';

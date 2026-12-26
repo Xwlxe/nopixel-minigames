@@ -1,3 +1,4 @@
+// تعرض سياسة الخصوصية؛ الأقسام الثابتة تشرح أنواع البيانات واستخدامها.
 import { shareCards } from '@/lib/share-cards';
 import { Shield, Eye, Cookie, Database, Mail, ExternalLink } from 'lucide-react';
 import Link from 'next/link';

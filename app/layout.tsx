@@ -1,3 +1,4 @@
+// يعرّف التخطيط الجذري والبيانات الوصفية والخطوط المشتركة للتطبيق.
 import type { Metadata, Viewport } from "next";
 import localFont from 'next/font/local'
 import { gilroy, gilroyNpTitle } from './fonts';

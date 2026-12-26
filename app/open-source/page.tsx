@@ -1,3 +1,4 @@
+// تعرض معلومات المصادر المفتوحة للمشروع؛ الروابط والنصوص الثابتة توضح ما يمكن مراجعته.
 import { shareCards } from '@/lib/share-cards';
 import { Code, Github, Star, GitFork, Heart, ExternalLink, Bug } from 'lucide-react';
 import type { Metadata } from 'next';

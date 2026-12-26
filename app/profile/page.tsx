@@ -1,3 +1,4 @@
+// تعرض نقطة الدخول إلى الملفات الشخصية؛ حالة المستخدم تحدد المحتوى المناسب.
 'use client';
 
 import { useEffect, useState, useRef, useCallback } from 'react';

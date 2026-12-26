@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — الثرمايت: لعبة تركيب/توصيل عناصر على شبكة؛ الاختيارات تغيّر اللوحة، ويحسب المحرك نجاح المسار أو فشله مع مراعاة شروط الوقت إن وجدت. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, Target } from "lucide-react";
 

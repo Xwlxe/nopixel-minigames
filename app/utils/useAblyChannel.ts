@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يدير اتصال Ably الموثّق برمز يصدره الخادم، والاشتراك والوجود ونشر الرسائل؛ تُمرر أحدث دالة استقبال عبر ref لتجنب إعادة الاتصال عند تغيّرها، ويُنظف الاتصال والاشتراكات عند تبدل الإعداد أو فك التركيب.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as Ably from 'ably';
 

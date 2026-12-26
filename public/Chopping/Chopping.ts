@@ -236,3 +236,4 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 document.addEventListener("keydown", handleKeyPress);
+// منطق لعبة التقطيع الصغيرة والتحكم في تفاعل اللاعب مع عناصرها.

@@ -128,3 +128,4 @@ try:
     print(json.dumps(result, indent=2))
 except Exception as ex:
     print(json.dumps({"error": repr(ex)[:400]}, indent=2)); sys.exit(1)
+# إنشاء أو إرسال استعلامات بحث لمهمة تحليل الظهور.

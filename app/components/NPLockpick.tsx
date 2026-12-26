@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور NPLockpick ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useCallback, useEffect, useMemo, useRef, useState, type FC } from 'react';
 import classNames from 'classnames';
 import { checkBeepPlayer, successPlayer, timerBeepPlayer } from '@/public/audio/AudioManager';

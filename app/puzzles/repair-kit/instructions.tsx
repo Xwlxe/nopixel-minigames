@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — عدة الإصلاح: تحدي إصلاح تفاعلي يتقدم حسب حالة الأجزاء والمدخلات الصحيحة؛ التعليق يوضح دور محرك الحالة والمؤقت وشروط الإنهاء بحسب موضعه. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, Wrench } from "lucide-react";
 

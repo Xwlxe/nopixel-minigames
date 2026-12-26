@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — تقطيع المركبة: تحدي كتابة أحرف اللوحة بالترتيب؛ كل حرف صحيح يرفع مؤشر التقدم، والحرف الخطأ أو انتهاء المهلة خسارة، واكتمال الأحرف فوز. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import Chopping from "@/app/puzzles/chopping/Chopping";

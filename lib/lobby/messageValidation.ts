@@ -1,3 +1,5 @@
+// قواعد تحقق لرسائل اللوبي وحدود محتواها قبل بثها أو تخزينها.
+// هذه القواعد تحد الشكل والحجم ولا تثبت هوية مرسل الرسالة.
 import type { LobbyMessage } from './messages';
 import { determineHost } from './host';
 import { isGameType, isSaneNumber } from '@/lib/gameValidation';

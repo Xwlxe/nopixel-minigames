@@ -1,3 +1,4 @@
+// تعرض ملف المستخدم وإحصاءاته؛ المعرّف يحدد سجل اللاعب الذي تُحمّل بياناته.
 'use client';
 
 import { useEffect, useState } from 'react';

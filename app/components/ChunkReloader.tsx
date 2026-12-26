@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور ChunkReloader ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect } from 'react';
 
 // Self-heals post-deploy chunk skew. When a new deploy rotates JS/CSS chunk

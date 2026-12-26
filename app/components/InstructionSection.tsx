@@ -1,5 +1,6 @@
 "use client";
 
+// توثيق: يوضح هذا الملف دور InstructionSection ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
 

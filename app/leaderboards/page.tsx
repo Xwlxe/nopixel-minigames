@@ -1,3 +1,4 @@
+// تعرض صفحة الترتيب محتوى تمهيديًا مفهرسًا وتضم المكوّن التفاعلي؛ بيانات الفئات تشرح أسس المنافسة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata } from 'next';
 import LeaderboardsClient from './LeaderboardsClient';

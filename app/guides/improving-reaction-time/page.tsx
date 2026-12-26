@@ -1,3 +1,4 @@
+// يقدّم إرشادات تحسين سرعة الاستجابة؛ الفقرات الثابتة تنظّم النصائح حسب الموضوع.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata } from 'next';
 import Link from 'next/link';

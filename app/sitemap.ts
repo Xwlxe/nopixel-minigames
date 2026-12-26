@@ -1,3 +1,4 @@
+// ينشئ خريطة الموقع؛ قائمة المسارات تساعد محركات البحث على اكتشاف الصفحات.
 import { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/siteConfig";
 

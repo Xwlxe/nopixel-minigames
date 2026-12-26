@@ -1,3 +1,4 @@
+// يشرح دليل PinCracker؛ المحتوى الثابت يوضّح آلية حل اللغز وأساليب التدريب.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Brain, Trophy, Zap, Fingerprint } from 'lucide-react';
 import Link from 'next/link';

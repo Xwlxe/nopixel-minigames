@@ -1,3 +1,5 @@
+// مولد عشوائية قابل لإعادة الإنتاج ببذرة، مع إنشاء بذرة جديدة للمباراة عند الحاجة.
+// إعادة استخدام البذرة تنتج التسلسل نفسه لتوافق طرفي اللعب؛ لا تستخدم كبديل لمصدر عشوائية أمني.
 // Mulberry32 — small, fast, well-distributed seedable PRNG.
 // Returns a function that yields floats in [0, 1) like Math.random.
 export function seededRandom(seed: number): () => number {

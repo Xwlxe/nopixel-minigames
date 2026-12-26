@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور ErrorBoundary ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import React, { Component, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 

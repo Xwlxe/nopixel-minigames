@@ -1,3 +1,4 @@
+// يشرح دليل ذاكرة الكلمات؛ المحتوى الثابت يوضّح قواعد الحفظ والتدريب.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Zap, Brain, Trophy, Eye, Layers, MousePointerClick } from 'lucide-react';
 import Link from 'next/link';

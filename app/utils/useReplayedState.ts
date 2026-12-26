@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور useReplayedState ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useMemo } from 'react';
 import type { GameEngine, GameOutcome } from '@/app/game/types';
 import { seededRandom } from '@/lib/lobby/seededRandom';

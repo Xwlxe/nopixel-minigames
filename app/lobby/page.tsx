@@ -1,5 +1,6 @@
 'use client';
 
+// صفحة خادمية تتحقق من رمز اللوبي وتجهز البيانات الوصفية ثم تعرض عميل الغرفة؛ الرموز غير الصالحة لا تصل إلى واجهة الغرفة.
 import { Suspense } from 'react';
 import { Loader2 } from 'lucide-react';
 import LobbyLanding from './LobbyLanding';

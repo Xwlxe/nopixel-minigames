@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور GoogleAnalytics ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import Script from 'next/script';
 
 // GA4 measurement ID. Overridable via env; falls back to the property's ID so

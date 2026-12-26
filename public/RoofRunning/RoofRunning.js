@@ -462,3 +462,4 @@ document.addEventListener("DOMContentLoaded", function () {
         timingSliderValue.style.left = `${Number(value)}%`;
     });
 });
+// لعبة الجري فوق الأسطح: الواجهة ومنطق الحركة والعقبات.

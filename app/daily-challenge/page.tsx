@@ -1,3 +1,4 @@
+// تهيئ صفحة التحدي اليومي ومحتواه؛ بيانات التحدي تعرض نشاط اليوم للمستخدم.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata } from 'next';
 import DailyChallengeClient from './DailyChallengeClient';

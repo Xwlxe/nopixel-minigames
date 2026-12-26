@@ -1,5 +1,7 @@
 'use client';
 
+// واجهة العميل لإنشاء لوبي أو العثور على مباراة والانتقال إليها؛ تنسق حالة النموذج والتحميل والتنقل وطلبات الواجهة.
+// التحقق في الواجهة يحسن التجربة ولا يغني عن فحوص الصلاحية والبيانات في API؛ الرمز ليس سرًا بحد ذاته.
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Image from 'next/image';

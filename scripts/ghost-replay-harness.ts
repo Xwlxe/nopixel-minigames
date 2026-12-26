@@ -113,3 +113,4 @@ if (failures === 0) {
   console.error(`${failures} FAILURE(S) — do not ship ghost racing for affected games.`);
   process.exit(1);
 }
+// أداة اختبار لتسجيل وإعادة تشغيل مسارات اللعب الوهمية.

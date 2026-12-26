@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور MediavineGameSettings ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 // Mediavine/Journey page-level ad controls for GAME surfaces: blocks the truly
 // game-blocking formats (full-screen interstitials, floating video) plus the
 // DESKTOP adhesion — owner found it distracting during play, and desktop game

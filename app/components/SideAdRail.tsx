@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور SideAdRail ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useState } from 'react';
 
 // Fixed-position sidebar container for Journey's sticky sidebar ad on pages

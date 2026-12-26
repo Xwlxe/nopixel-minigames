@@ -1,3 +1,4 @@
+// تعرض شروط الاستخدام؛ الأقسام الثابتة تحدد القواعد المنظمة للخدمة.
 import { shareCards } from '@/lib/share-cards';
 import { FileText, AlertTriangle, Scale, UserX, Shield } from 'lucide-react';
 import Link from 'next/link';

@@ -1,3 +1,4 @@
+// غلاف صفحات اللوبي المشترك لتطبيق البنية العامة على مساراته؛ لا يمنح صلاحيات ولا يكتب بيانات اللعبة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';

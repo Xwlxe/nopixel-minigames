@@ -1,3 +1,5 @@
+// خدمة حفظ وقراءة موجز المباريات الحديثة مع حد زمني وعدد أقصى لنتائج العرض.
+// يمكن أن تتنافس كتابات المضيفين؛ قيد الانتهاء الزمني يحد عمر السجلات ولا يثبت صحة النتيجة.
 import { Collection, Db } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import type { GameType } from '@/interfaces/user';

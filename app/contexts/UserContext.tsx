@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوفر حالة الجلسة للمستهلكين: يجلب جلسة الخادم ومعرّف الضيف الاختياري، ويحدّ من الطلبات المتزامنة ويحدّث حالة التحدي اليومي بعد التعرف إلى المستخدم؛ تسجيل الدخول ينتقل إلى مسار OAuth مع وجهة عودة.
 import React, { createContext, useContext, useEffect, useState, ReactNode, useRef } from 'react';
 import { UserSession } from '@/interfaces/user';
 import { trackLoginSuccess } from '../utils/gtm';

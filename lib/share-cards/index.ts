@@ -1,3 +1,5 @@
+// فهرس صور المشاركة الثابتة وبيانات أبعادها ووصفها لبطاقات Open Graph.
+// يحول الصور المستوردة إلى بيانات وصفية ولا يرفع أو يخزن محتوى مستخدم.
 import type { StaticImageData } from 'next/image';
 import arcade from './arcade.jpg';
 import chopping from './chopping.jpg';

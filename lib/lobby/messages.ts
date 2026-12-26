@@ -1,3 +1,5 @@
+// خدمة التعامل مع رسائل اللوبي وتبادلها؛ تفصل عمليات البيانات عن واجهة العرض.
+// تظل صلاحية الإرسال مرتبطة بفحوص المسار والعضوية؛ الشبكات اللحظية قد تعيد المحاولة أو تفقد الرسائل.
 import type { GameType } from '@/interfaces/user';
 
 // Host announces a new match. Both clients init the same engine with seededRandom(seed),

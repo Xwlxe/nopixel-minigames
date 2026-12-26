@@ -1,3 +1,5 @@
+// حسابات ومساعدات مكافآت التحديات؛ تحول نتائج التحدي المقبولة إلى نقاط وفق قواعد اللعبة.
+// ينبغي استدعاؤها بعد التحقق من الحساب والمدخلات حتى لا تمنح بيانات العميل وحدها مكافأة.
 /** The existing daily challenge reward schedule. */
 export function calculateChallengeXP(challenge: Record<string, any>): number {
   // Calculate XP with difficulty multiplier

@@ -5,3 +5,4 @@ module.exports = {
     autoprefixer: {},
   },
 };
+// وظيفة هذا الملف: postcss.config.js ضمن المشروع.

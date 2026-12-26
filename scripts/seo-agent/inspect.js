@@ -65,3 +65,4 @@ const { chromium } = require('playwright');
     ...facts, errors: errors.slice(0, 10), screenshot: shot || null,
   }, null, 1));
 })();
+// فحص الصفحات وإشاراتها المستخدمة في تحليل تحسين الظهور.

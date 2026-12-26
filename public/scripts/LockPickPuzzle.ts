@@ -1,3 +1,4 @@
+// منطق تحدي فتح القفل ومزامنة نسخته المخصصة للمتصفح.
 let timerProgressBar: NodeJS.Timeout;
 let timerTimeout: NodeJS.Timeout;
 let currentCircle = 1;

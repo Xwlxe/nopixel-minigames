@@ -1,3 +1,4 @@
+// يجمع هذا الدليل معلومات السطو؛ أقسام المحتوى تنظّم الإرشادات بحسب مراحل المهمة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata } from 'next';
 import Link from 'next/link';

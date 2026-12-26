@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور types ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 export type GameOutcome = 'playing' | 'won' | 'lost';
 
 // Host-side lifecycle; 'won'/'lost' are transient results, 'ended' is the terminal stopped state.

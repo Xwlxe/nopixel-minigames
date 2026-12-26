@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور ClientPortal ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 

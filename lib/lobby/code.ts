@@ -1,3 +1,5 @@
+// قواعد إنشاء/التحقق من رموز اللوبي؛ توحيد الرمز يساعد المسارات على رفض القيم المشوهة قبل الاستعلام.
+// الرمز معرّف للغرفة وليس بديلًا عن التحقق من هوية المضيف أو صلاحية الإجراء.
 // Ambiguity-safe alphabet (no 0/O/I/1/L) so codes are easy to read aloud and type.
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const CODE_LENGTH = 6;

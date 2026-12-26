@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور ConsentBridge ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect } from 'react';
 
 // Single-dialog consent: the Mediavine CMP (IAB TCF, shown only where GDPR

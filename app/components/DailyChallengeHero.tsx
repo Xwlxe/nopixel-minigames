@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور DailyChallengeHero ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';

@@ -1,3 +1,4 @@
+// يشرح دليل الثرمايت؛ المحتوى الثابت يوضح آلية التحدي ونصائح إتمامه.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Zap, Brain, Trophy } from 'lucide-react';
 import Icon from '@mdi/react';

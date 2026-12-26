@@ -1,5 +1,6 @@
 "use client";
 
+// توثيق: يوضح هذا الملف دور GameInstructions ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState, useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, ChevronUp, ChevronDown, BookOpen, X, GripVertical, GripHorizontal, Clock } from "lucide-react";
 import usePersistantState from "../utils/usePersistentState";

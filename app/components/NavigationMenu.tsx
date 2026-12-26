@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور NavigationMenu ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';

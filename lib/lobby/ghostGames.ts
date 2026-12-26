@@ -1,3 +1,4 @@
+// قائمة وقواعد الألعاب التي تدعم تسجيل الأشباح وسباقها، لتوحيد قرار التمكين بين الواجهة والخدمات.
 import type { GameType } from '@/interfaces/user';
 
 // Client-safe ghost config — no DB imports, so it can be used from client

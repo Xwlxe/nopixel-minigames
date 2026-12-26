@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — تجاوز الخزنة: لعبة فك قفل/تجاوز خزنة تعتمد على قراءة حالة اللوحة وإدخالات اللاعب؛ التقدم مشروط بتحقيق محاذاة/شرط المرحلة قبل انتهاء المؤقت. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import type { Metadata } from 'next';
 import SafeBypass from './SafeBypass';
 import PuzzleBackButton from '@/app/components/PuzzleBackButton';

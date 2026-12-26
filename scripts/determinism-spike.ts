@@ -121,3 +121,4 @@ for (const c of cases) {
   }
 }
 console.log(`\n${pass} deterministic / ${fail} non-deterministic / ${errored} errored`);
+// تجربة للتحقق من ثبات نتائج المحاكاة عند تكرار المدخلات.

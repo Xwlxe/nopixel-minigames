@@ -75,3 +75,4 @@ console.log(JSON.stringify(
 ));
 
 await client.close();
+// التحقق من سلامة خطة تنظيف بيانات الضيوف قبل تنفيذها.

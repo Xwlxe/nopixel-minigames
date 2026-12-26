@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useKeyDown ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useCallback, useEffect } from 'react';
 
 export const useKeyDown = (callback: (key?: string) => any, keys: string[], enabled: boolean) => {

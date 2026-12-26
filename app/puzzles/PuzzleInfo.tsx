@@ -1,3 +1,4 @@
+// توثيق: يعرض محتوى اللعبة والأسئلة الشائعة والروابط أسفل مساحة اللعب، كي لا يتداخل النص مع التركيز أو لوحة مفاتيح اللعبة؛ يولد بيانات FAQ المنظمة من المحتوى نفسه.
 import Link from 'next/link';
 import JsonLd from '@/app/components/JsonLd';
 import { faqPage } from '@/lib/structuredData';

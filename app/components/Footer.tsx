@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور Footer ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import Link from 'next/link';
 
 export default function Footer() {

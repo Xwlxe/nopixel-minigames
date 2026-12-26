@@ -1,3 +1,4 @@
+// تعرض معلومات خادم New Day RP؛ المحتوى الثابت يعرّف الخادم وخصائصه.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Key, Wrench, Server, Target, BookOpen, ArrowRight, ShieldQuestion } from 'lucide-react';
 import Icon from '@mdi/react';

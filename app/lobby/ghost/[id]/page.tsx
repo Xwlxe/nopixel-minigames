@@ -1,3 +1,4 @@
+// صفحة خادمية تتحقق من رمز اللوبي وتجهز البيانات الوصفية ثم تعرض عميل الغرفة؛ الرموز غير الصالحة لا تصل إلى واجهة الغرفة.
 import GhostRaceClient from './GhostRaceClient';
 import type { Metadata } from 'next';
 import { shareCards } from '@/lib/share-cards';

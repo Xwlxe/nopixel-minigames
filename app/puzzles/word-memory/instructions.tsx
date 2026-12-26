@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — ذاكرة الكلمات: تحدي تذكر الكلمات: الإجابة تحدد هل شوهدت الكلمة من قبل، وكل إجابة صحيحة تقدم المؤشر؛ إجابة خاطئة أو انتهاء الوقت خسارة، وإكمال التسلسل فوز. هذا الملف يعرض إرشادات اللاعب في الواجهة؛ التعليق هنا يحدد سياق اللعبة ولا يغيّر النص المعروض.
 import InstructionSection from "@/app/components/InstructionSection";
 import { Info, Gamepad, Trophy, Lightbulb, TrendingUp, AlertTriangle, Briefcase, GraduationCap, Brain, BookOpen } from "lucide-react";
 

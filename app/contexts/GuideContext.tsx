@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور GuideContext ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 interface GuideContextType {

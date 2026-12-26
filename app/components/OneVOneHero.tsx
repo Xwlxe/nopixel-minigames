@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور OneVOneHero ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import Link from 'next/link';
 import { Swords, ArrowRight } from 'lucide-react';
 

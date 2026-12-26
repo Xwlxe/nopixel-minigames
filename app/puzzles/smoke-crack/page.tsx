@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — كسر الدخان: لعبة حل قصيرة تعتمد على قراءة الحالة وإرسال الاختيارات المطلوبة؛ راجع مكوّن اللعبة لتفاصيل الانتقال بين الحالات وشرط الفوز/الخسارة. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import type { Metadata, Viewport } from 'next';
 import SmokeCrack from '@/app/puzzles/smoke-crack/SmokeCrack';
 import PuzzleBackButton from '@/app/components/PuzzleBackButton';

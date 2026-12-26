@@ -1,3 +1,4 @@
+// تعرض هذه الصفحة سجل المحاولات؛ بيانات النتائج والتواريخ توضح تقدم اللاعب السابق.
 'use client';
 
 import { useEffect, useState, useRef } from 'react';

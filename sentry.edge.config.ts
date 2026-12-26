@@ -1,3 +1,5 @@
+// تهيئة Sentry لالتقاط أخطاء بيئة التنفيذ دون تشغيل تتبع الأداء أو إرسال بيانات تعريف شخصية افتراضيًا.
+// يقتصر دورها على الرصد التشغيلي ولا يغير صلاحيات مسارات الطلب أو تخزين التطبيق.
 // Sentry SDK for the edge runtime (middleware / edge routes). Error monitoring only.
 import * as Sentry from '@sentry/nextjs';
 

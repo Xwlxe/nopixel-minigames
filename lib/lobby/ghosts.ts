@@ -1,3 +1,5 @@
+// خدمة حفظ وقراءة تسجيلات الأشباح ومدخلاتها وعدّادات السباق في قاعدة البيانات.
+// حجم المدخلات ونوع اللعبة يجب أن يمر عبر التحقق؛ تحديث العدادات الذرية يقلل تعارض الزيادات المتزامنة.
 import { Collection, Db, ObjectId } from 'mongodb';
 import clientPromise from '@/lib/mongodb';
 import type { GameType } from '@/interfaces/user';

@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useMediaQuery ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useState, useEffect } from 'react';
 
 /**

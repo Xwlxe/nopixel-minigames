@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور analytics ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 /**
  * Analytics tracking for minigame events
  * Tracks game starts, completions, failures, and popularity

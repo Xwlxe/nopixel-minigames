@@ -1,3 +1,4 @@
+// يشرح دليل الجري على الأسطح؛ المحتوى الثابت ينظم إرشادات اللعبة.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Blocks, Zap, Brain, Trophy, Timer, MousePointerClick } from 'lucide-react';
 import Link from 'next/link';

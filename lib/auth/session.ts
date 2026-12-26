@@ -1,3 +1,5 @@
+// خدمة دورة الجلسة: إنشاء/قراءة/تحديث الرمز وضبط أو مسح ملف الارتباط، وهي حد التحقق من هوية الطلبات.
+// يجب التعامل مع الرمز كبيان اعتماد؛ لا تُشارك قيمته في السجلات أو الاستجابات العامة.
 import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { UserSession } from '@/interfaces/user';

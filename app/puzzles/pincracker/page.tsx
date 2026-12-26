@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — كاسر الدبابيس: لعبة حل لوحة دبابيس/تسلسل؛ المدخلات تحرك التقدم المرحلي، وتحدد مطابقة الحالة المطلوبة الفوز، بينما الخطأ أو انتهاء الوقت خسارة. هذه الصفحة تربط واجهة اللعبة ببيانات الصفحة ومكوّن معلوماتها؛ لا تدير عادةً منطق الجولة مباشرة.
 import { shareCards } from '@/lib/share-cards';
 import type { Metadata, Viewport } from "next";
 import Pincracker from "@/app/puzzles/pincracker/Pincracker";

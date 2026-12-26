@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور useGhostPlayback ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useRef, useState } from 'react';
 import type { RecordedInput } from '@/lib/lobby/ghosts';
 

@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور useTimeout ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 // Based on useInterval.ts
 
 import {useCallback, useEffect, useRef} from 'react';

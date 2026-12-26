@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور HomeHeroBanners ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useUser } from '../contexts/UserContext';
 import { useDailyChallenge } from '../hooks/useDailyChallenge';
 import DailyChallengeHero from './DailyChallengeHero';

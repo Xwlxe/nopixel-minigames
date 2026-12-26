@@ -73,3 +73,4 @@ main()
     process.exitCode = 1;
   })
   .finally(() => client.close());
+// إعادة ضبط بيانات مباريات واحد ضد واحد.

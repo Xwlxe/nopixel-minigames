@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور GameAdRail ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useRef, useState } from 'react';
 
 // Sidebar container in the game pages' right gutter for Journey's sticky

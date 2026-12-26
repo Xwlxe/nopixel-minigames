@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور Reveal ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'react';
 
 interface RevealProps {

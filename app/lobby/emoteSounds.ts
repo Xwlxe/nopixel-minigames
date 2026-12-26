@@ -1,3 +1,5 @@
+// خدمة صوتية محلية تولد مؤثرات التفاعلات عبر Web Audio وتشارك سياقًا صوتيًا في التبويب لتقليل إنشاء الموارد.
+// لا تُرسل أحداثًا إلى التخزين؛ يعتمد التشغيل على دعم المتصفح وسياسات تفعيل الصوت.
 // Emote sound effects. All synthesised via the Web Audio API — no asset
 // files needed, one shared AudioContext for the tab. Each sound's
 // duration matches the emote's `loopMs` window from ./emotes.ts, and

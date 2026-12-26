@@ -1,3 +1,4 @@
+// تعرض أخبار NoPixel 5 والأسئلة الشائعة؛ مصفوفات الأخبار والمدربين والأسئلة تغذي المحتوى المنظم للصفحة.
 import { shareCards } from '@/lib/share-cards';
 import {
   Rocket,

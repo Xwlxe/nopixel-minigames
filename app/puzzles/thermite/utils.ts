@@ -1,3 +1,4 @@
+// شرح عربي للمبتدئ — الثرمايت: لعبة تركيب/توصيل عناصر على شبكة؛ الاختيارات تغيّر اللوحة، ويحسب المحرك نجاح المسار أو فشله مع مراعاة شروط الوقت إن وجدت. هذا الملف يعرّف بيانات أو أدوات مساعدة تستخدمها الواجهة أو المحرك؛ قد تؤثر القيم الثابتة وطريقة اختيارها في شكل الجولة.
 import type { StaticImageData } from 'next/image';
 import shortImg from '@/public/images/thermite/short.svg';
 import mediumImg from '@/public/images/thermite/medium.svg';

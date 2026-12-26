@@ -1,3 +1,5 @@
+// مسار استكمال مصادقة Discord: يتحقق من نتيجة التفويض، يستخرج هوية المستخدم ويحدّث/ينشئ بيانات الحساب ثم يصدر جلسة أو يعيد المستخدم إلى وجهة آمنة.
+// تُطبّق صلاحية الجلسة والتحقق من المعاملات قبل تغيير الحالة؛ أسرار OAuth والرموز لا تُعرض في الاستجابة.
 import { NextRequest, NextResponse } from 'next/server';
 import { exchangeCodeForToken, getDiscordUser, getDiscordAvatarUrl } from '@/lib/auth/discord';
 import { createSessionToken, getSession } from '@/lib/auth/session';

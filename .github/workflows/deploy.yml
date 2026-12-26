@@ -33,3 +33,4 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes \
             -o UserKnownHostsFile=~/.ssh/known_hosts \
             "${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_HOST }}" deploy
+# سير عمل GitHub لنشر المشروع عند تحقق شروط التشغيل.

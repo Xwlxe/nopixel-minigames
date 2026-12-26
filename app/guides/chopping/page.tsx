@@ -1,3 +1,4 @@
+// يشرح دليل التقطيع خطوات اللعبة؛ المحتوى الثابت يقدّم التعليمات والسياق.
 import { shareCards } from '@/lib/share-cards';
 import { ArrowLeft, Clock, Target, AlertTriangle, CheckCircle, Lightbulb, Keyboard, Zap, Brain, Trophy, Timer, Gauge } from 'lucide-react';
 import Link from 'next/link';

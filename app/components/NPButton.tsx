@@ -1,3 +1,4 @@
+// توثيق: يوضح هذا الملف دور NPButton ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import {ReactNode} from "react";
 
 import React, { MouseEventHandler } from 'react';

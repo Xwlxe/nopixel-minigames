@@ -1,3 +1,4 @@
+// تعرض فهرس الأدلة؛ بيانات الروابط تربط المستخدم بشرح كل لعبة أو مهارة.
 import { shareCards } from '@/lib/share-cards';
 import { BookOpen, Gamepad2, Target, Clock, Trophy, Zap, Brain, ArrowRight } from 'lucide-react';
 import { Blocks, Key, Wrench, Keyboard, Fingerprint } from 'lucide-react';

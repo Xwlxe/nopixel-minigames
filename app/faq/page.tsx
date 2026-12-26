@@ -1,3 +1,4 @@
+// تعرض الأسئلة الشائعة وإجاباتها؛ عناصر البيانات تربط كل سؤال بشرحه المقابل.
 import { shareCards } from '@/lib/share-cards';
 import { HelpCircle, Gamepad2, Trophy, Shield, Zap, Users } from 'lucide-react';
 import type { Metadata } from 'next';

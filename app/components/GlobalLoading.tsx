@@ -1,5 +1,6 @@
 'use client';
 
+// توثيق: يوضح هذا الملف دور GlobalLoading ضمن التطبيق وتفاعله مع البيانات والحالة التي يديرها.
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useLoading } from '../contexts/LoadingContext';
