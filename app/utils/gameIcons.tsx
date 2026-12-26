@@ -1,8 +1,8 @@
 import Icon from '@mdi/react';
 import { mdiFuse, mdiWashingMachine } from '@mdi/js';
-import { Blocks, Brain, Key, Wrench, Keyboard, Fingerprint } from 'lucide-react';
+import { Blocks, Brain, Key, Wrench, Keyboard, Fingerprint, Wifi } from 'lucide-react';
 
-export type GameType = 'thermite' | 'lockpick' | 'pincracker' | 'laundromat' | 'roof-running' | 'repair-kit' | 'word-memory' | 'chopping';
+export type GameType = 'thermite' | 'lockpick' | 'pincracker' | 'laundromat' | 'roof-running' | 'repair-kit' | 'word-memory' | 'chopping' | 'smoke-crack';
 
 interface GameConfig {
   name: string;
@@ -88,6 +88,15 @@ export const gameConfigs: Record<GameType, GameConfig> = {
     gradientFrom: '#2196F3',
     gradientTo: '#42A5F5',
     tailwindGradient: 'from-blue-500 to-cyan-500',
+  },
+  'smoke-crack': {
+    name: 'SmokeCrack',
+    iconType: 'lucide',
+    IconComponent: Wifi,
+    color: 'text-[#54FFA4]',
+    gradientFrom: '#54FFA4',
+    gradientTo: '#45E894',
+    tailwindGradient: 'from-[#54FFA4] to-[#45e894]',
   },
 };
 

@@ -256,6 +256,7 @@ export default function NavigationMenu() {
     { name: gameConfigs['word-memory'].name, path: '/puzzles/word-memory', gameKey: 'word-memory' as GameType, color: gameConfigs['word-memory'].color },
     { name: gameConfigs.chopping.name, path: '/puzzles/chopping', gameKey: 'chopping' as GameType, color: gameConfigs.chopping.color },
     { name: gameConfigs.pincracker.name, path: '/puzzles/pincracker', gameKey: 'pincracker' as GameType, color: gameConfigs.pincracker.color },
+    { name: gameConfigs['smoke-crack'].name, path: '/puzzles/smoke-crack', gameKey: 'smoke-crack' as GameType, color: gameConfigs['smoke-crack'].color },
   ];
 
   const handleLinkClick = () => {

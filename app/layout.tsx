@@ -86,7 +86,7 @@ export const metadata: Metadata = {
     default: "NoPixel 4.0 Minigames & Hacks - Free Practice Trainer",
     template: "%s | NoPixel 4.0 Practice"
   },
-  description: "Practice every NoPixel 4.0 hack and minigame free in your browser - Thermite, Lockpick, Laundromat, Roof Running, PinCracker and more. No download required.",
+  description: "Practice NoPixel 4.0 minigames free in your browser - Thermite, Lockpick, Laundromat, Roof Running, PinCracker, SmokeCrack and more. No download required.",
   alternates: {
     canonical: 'https://nphacks.net',
   },
@@ -107,7 +107,7 @@ export const metadata: Metadata = {
     "GTA V RP", "GTA 5 roleplay", "FiveM", "GTA RP minigames", "GTA RP hacks",
     // Specific minigames
     "Thermite hack", "Lockpick minigame", "Laundromat hack", "Roof Running",
-    "Word Memory", "PinCracker", "Chopping minigame", "RepairKit", "Pin Cracker",
+    "Word Memory", "PinCracker", "Chopping minigame", "RepairKit", "Pin Cracker", "SmokeCrack",
     // User intent keywords
     "practice hacking minigames", "free GTA RP trainer", "NoPixel hack practice",
     "hacking simulator", "minigame practice tool", "GTA RP training",

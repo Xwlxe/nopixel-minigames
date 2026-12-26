@@ -19,7 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "word-memory",
     "chopping",
     "pincracker",
+    "smoke-crack",
   ];
+
+  const guideGames = minigames.filter((game) => game !== "smoke-crack");
 
   // Generate sitemap entries for each minigame
   const minigameUrls = minigames.map((game) => ({
@@ -30,7 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Generate sitemap entries for each guide (high priority for SEO)
-  const guideUrls = minigames.map((game) => ({
+  const guideUrls = guideGames.map((game) => ({
     url: `${baseUrl}/guides/${game}`,
     lastModified: UPDATED,
     changeFrequency: "weekly" as const,
