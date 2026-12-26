@@ -88,7 +88,7 @@ const puzzles = [
     img: "/puzzles/safe-bypass.svg",
     title: "Safe — Bypass",
     alt: "Safe Bypass timed letter reaction practice game",
-    description: "Press eight prompted letters before each two-second lock timer closes",
+    description: "Press six prompted letters before each two-second lock timer closes",
   },
   {
     href: "/puzzles/register-pattern",
@@ -102,7 +102,7 @@ const puzzles = [
     img: "/puzzles/alarm-code-dump.svg",
     title: "Alarm — Code Dump",
     alt: "Alarm Code Dump seven-character memory practice game",
-    description: "Memorize and type each seven-character access code against the clock",
+    description: "Memorize and type three seven-character access codes against the clock",
   },
   {
     href: "/puzzles/smoke-crack",
