@@ -187,7 +187,7 @@ const RESERVED_KEYS = [
 type SettingsTab = 'shortcuts' | 'account' | 'cookies';
 
 const settingsCategories = [
-  { id: 'shortcuts', name: 'Keyboard Shortcuts', icon: Keyboard, description: 'Customize your keyboard shortcuts' },
+  { id: 'shortcuts', name: 'Keyboard & Game Controls', icon: Keyboard, description: 'Change the menu-opening key and other shortcuts' },
   { id: 'account', name: 'Account Management', icon: ShieldAlert, description: 'Manage your account and data' },
   { id: 'cookies', name: 'Cookie Preferences', icon: Cookie, description: 'Manage your cookie settings' },
 ];

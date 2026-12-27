@@ -1,11 +1,11 @@
-// شرح عربي للمبتدئ — تردد الخزنة: تحدي ضبط/تمييز التردد؛ مدخلات اللاعب تغيّر الحالة أو الاختيار، والفوز بتحقيق التردد المطلوب قبل نفاد الوقت. مكوّن اللعبة/المنسق: يستقبل الإعدادات والمدخلات أو seed ونتائج الجولة، ويصل العرض بمحرك الحالة والمؤقت؛ راجع ثوابت المدة وعدد المراحل وممرات الفوز والخسارة هنا.
+// شرح عربي للمبتدئ — التردد الآمن: تتغير الإشارة البيضاء تدريجياً، وعلى اللاعب ضبط الإشارة البرتقالية لتبقى قريبة منها؛ ضغط الأسهم باستمرار يكرر الضبط بسلاسة بدل النقر المتكرر.
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ReferenceGameFrame from '@/app/puzzles/ReferenceGameFrame';
 import styles from '@/app/puzzles/ReferenceGames.module.css';
 
-// عدّل هذه القيم لتغيير عدد الجولات ودقة التطابق وسرعة الضبط.
+// غيّر الثوابت هنا لضبط عدد الجولات، حدّ التطابق، وسرعة حركة الإشارة.
 const TOTAL_ROUNDS = 2;
 const MATCH_TO_ADVANCE = 93;
 const FREQUENCY_MIN = 1;
@@ -13,13 +13,17 @@ const FREQUENCY_MAX = 5;
 const AMPLITUDE_MIN = 0.35;
 const AMPLITUDE_MAX = 1.35;
 const TUNING_STEP = 0.05;
-// المقطع لا يعرض عدادًا زمنيًا في مرحلة Frequency؛ لذلك هذه الجولة بلا مؤقت.
+const UPDATE_INTERVAL_MS = 60;
+// لا يوجد عدّاد زمني لهذه اللعبة؛ الرسم يتحرك فقط أثناء الجولة.
 const WIDTH = 720;
 const HEIGHT = 230;
 const CENTER = HEIGHT / 2;
 
 type Signal = { frequency: number; amplitude: number };
 type Phase = 'ready' | 'tuning' | 'won';
+type Direction = 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown';
+
+const DIRECTIONS: Direction[] = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'];
 
 function createSignal(): Signal {
   return {
@@ -30,6 +34,23 @@ function createSignal(): Signal {
 
 function clamp(value: number, minimum: number, maximum: number) {
   return Math.min(maximum, Math.max(minimum, value));
+}
+
+function roundToHundredth(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
+function tune(signal: Signal, direction: Direction, steps = 1): Signal {
+  if (direction === 'ArrowLeft') {
+    return { ...signal, frequency: roundToHundredth(clamp(signal.frequency - TUNING_STEP * steps, FREQUENCY_MIN, FREQUENCY_MAX)) };
+  }
+  if (direction === 'ArrowRight') {
+    return { ...signal, frequency: roundToHundredth(clamp(signal.frequency + TUNING_STEP * steps, FREQUENCY_MIN, FREQUENCY_MAX)) };
+  }
+  if (direction === 'ArrowUp') {
+    return { ...signal, amplitude: roundToHundredth(clamp(signal.amplitude + TUNING_STEP * steps, AMPLITUDE_MIN, AMPLITUDE_MAX)) };
+  }
+  return { ...signal, amplitude: roundToHundredth(clamp(signal.amplitude - TUNING_STEP * steps, AMPLITUDE_MIN, AMPLITUDE_MAX)) };
 }
 
 function buildWave(frequency: number, amplitude: number) {
@@ -52,64 +73,160 @@ function getMatch(player: Signal, target: Signal) {
 export default function SafeFrequency() {
   const [phase, setPhase] = useState<Phase>('ready');
   const [round, setRound] = useState(1);
+  const [targetBase, setTargetBase] = useState<Signal>({ frequency: 2.75, amplitude: 0.9 });
   const [target, setTarget] = useState<Signal>({ frequency: 2.75, amplitude: 0.9 });
   const [player, setPlayer] = useState<Signal>({ frequency: 2.4, amplitude: 0.75 });
-  const [message, setMessage] = useState('Tune the orange signal to match the target, then lock it.');
+  const [message, setMessage] = useState('Tune the orange signal to follow the moving white signal, then lock it.');
+  const heldDirections = useRef(new Set<Direction>());
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
   const match = getMatch(player, target);
 
-  const start = useCallback(() => {
-    setRound(1);
-    setTarget(createSignal());
-    setPlayer({ frequency: 2.4, amplitude: 0.75 });
-    setPhase('tuning');
-    setMessage('Use the arrow keys to tune. Press Space when the match is high enough.');
+  const clearHeldDirections = useCallback(() => {
+    heldDirections.current.clear();
   }, []);
 
-  const adjust = useCallback((axis: 'frequency' | 'amplitude', delta: number) => {
-    if (phase !== 'tuning') return;
-    setPlayer((current) => axis === 'frequency'
-      ? { ...current, frequency: Math.round(clamp(current.frequency + delta, FREQUENCY_MIN, FREQUENCY_MAX) * 100) / 100 }
-      : { ...current, amplitude: Math.round(clamp(current.amplitude + delta, AMPLITUDE_MIN, AMPLITUDE_MAX) * 100) / 100 });
-  }, [phase]);
+  const start = useCallback(() => {
+    const nextTarget = createSignal();
+    clearHeldDirections();
+    setRound(1);
+    setTargetBase(nextTarget);
+    setTarget(nextTarget);
+    setPlayer({ frequency: 2.4, amplitude: 0.75 });
+    phaseRef.current = 'tuning';
+    setPhase('tuning');
+    setMessage('The white target is moving. Hold an arrow to keep the orange signal aligned; press Space to lock.');
+  }, [clearHeldDirections]);
 
   const lock = useCallback(() => {
-    if (phase !== 'tuning') return;
+    if (phaseRef.current !== 'tuning') return;
     const currentMatch = getMatch(player, target);
     if (currentMatch < MATCH_TO_ADVANCE) {
       setMessage(`Not aligned yet — ${currentMatch}% match. Keep tuning and press Space again.`);
       return;
     }
+
+    clearHeldDirections();
     if (round < TOTAL_ROUNDS) {
       const nextRound = round + 1;
+      const nextTarget = createSignal();
       setRound(nextRound);
-      setTarget(createSignal());
+      setTargetBase(nextTarget);
+      setTarget(nextTarget);
       setPlayer({ frequency: 2.4, amplitude: 0.75 });
-      setMessage(`Round ${round} complete. Calibrate the next frequency.`);
+      setMessage(`Round ${round} complete. Follow the next moving signal.`);
       return;
     }
+
+    phaseRef.current = 'won';
     setPhase('won');
     setMessage('All signals matched. Safe unlocked.');
-  }, [phase, player, round, target]);
+  }, [clearHeldDirections, player, round, target]);
 
+  const lockRef = useRef(lock);
+  lockRef.current = lock;
+
+  // حرّك الهدف الأبيض قليلاً باستمرار، وطبّق خطوة ضبط دورية ما دام السهم مضغوطاً.
+  useEffect(() => {
+    if (phase !== 'tuning') return;
+    const startedAt = performance.now();
+    const interval = window.setInterval(() => {
+      const seconds = (performance.now() - startedAt) / 1000;
+      setTarget({
+        frequency: roundToHundredth(clamp(targetBase.frequency + Math.sin(seconds * 0.7) * 0.16, FREQUENCY_MIN, FREQUENCY_MAX)),
+        amplitude: roundToHundredth(clamp(targetBase.amplitude + Math.sin(seconds * 0.46) * 0.08, AMPLITUDE_MIN, AMPLITUDE_MAX)),
+      });
+
+      const held = heldDirections.current;
+      const frequencySteps = Number(held.has('ArrowRight')) - Number(held.has('ArrowLeft'));
+      const amplitudeSteps = Number(held.has('ArrowUp')) - Number(held.has('ArrowDown'));
+      if (frequencySteps === 0 && amplitudeSteps === 0) return;
+
+      setPlayer((current) => {
+        let next = current;
+        if (frequencySteps < 0) next = tune(next, 'ArrowLeft');
+        if (frequencySteps > 0) next = tune(next, 'ArrowRight');
+        if (amplitudeSteps < 0) next = tune(next, 'ArrowDown');
+        if (amplitudeSteps > 0) next = tune(next, 'ArrowUp');
+        return next;
+      });
+    }, UPDATE_INTERVAL_MS);
+
+    return () => window.clearInterval(interval);
+  }, [phase, targetBase]);
+
+  // Listen for key-down and key-up so tuning continues only while an arrow is held.
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (phase !== 'tuning' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === 'ArrowLeft') { event.preventDefault(); adjust('frequency', -TUNING_STEP); }
-      else if (event.key === 'ArrowRight') { event.preventDefault(); adjust('frequency', TUNING_STEP); }
-      else if (event.key === 'ArrowUp') { event.preventDefault(); adjust('amplitude', TUNING_STEP); }
-      else if (event.key === 'ArrowDown') { event.preventDefault(); adjust('amplitude', -TUNING_STEP); }
-      else if (event.code === 'Space') { event.preventDefault(); lock(); }
+      if (phaseRef.current !== 'tuning') return;
+      const targetElement = event.target as HTMLElement | null;
+      if (targetElement?.isContentEditable || ['INPUT', 'TEXTAREA'].includes(targetElement?.tagName ?? '')) return;
+
+      if (DIRECTIONS.includes(event.key as Direction)) {
+        event.preventDefault();
+        heldDirections.current.add(event.key as Direction);
+        return;
+      }
+
+      // Let focused buttons handle Space themselves; otherwise Space locks the signal.
+      if (event.code === 'Space' && !event.repeat && !targetElement?.closest('button')) {
+        event.preventDefault();
+        lockRef.current();
+      }
     };
+
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (DIRECTIONS.includes(event.key as Direction)) heldDirections.current.delete(event.key as Direction);
+    };
+    const onBlur = () => clearHeldDirections();
+    const onVisibilityChange = () => {
+      if (document.hidden) clearHeldDirections();
+    };
+
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [adjust, lock, phase]);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      clearHeldDirections();
+    };
+  }, [clearHeldDirections]);
+
+  const beginHold = (direction: Direction, event: React.PointerEvent<HTMLButtonElement>) => {
+    if (phaseRef.current !== 'tuning') return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    heldDirections.current.add(direction);
+    setPlayer((current) => tune(current, direction));
+  };
+
+  const stopHold = (direction: Direction, event: React.PointerEvent<HTMLButtonElement>) => {
+    heldDirections.current.delete(direction);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const nudge = (direction: Direction) => {
+    if (phaseRef.current === 'tuning') setPlayer((current) => tune(current, direction));
+  };
 
   const targetPath = buildWave(target.frequency, target.amplitude);
   const playerPath = buildWave(player.frequency, player.amplitude);
   const progress = Array.from({ length: TOTAL_ROUNDS }, (_, index) => index < (phase === 'won' ? TOTAL_ROUNDS : round - 1));
+  const controls: { direction: Direction; label: string; symbol: string }[] = [
+    { direction: 'ArrowLeft', label: 'Decrease frequency', symbol: '←' },
+    { direction: 'ArrowRight', label: 'Increase frequency', symbol: '→' },
+    { direction: 'ArrowUp', label: 'Increase amplitude', symbol: '↑' },
+    { direction: 'ArrowDown', label: 'Decrease amplitude', symbol: '↓' },
+  ];
 
   return (
-    <ReferenceGameFrame title="Safe — Frequency" subtitle="Match the target signal with the arrow keys. Lock it with Space.">
+    <ReferenceGameFrame title="Safe — Frequency" subtitle="Follow the moving white signal with the arrows. Hold a direction to tune; press Space to lock.">
       <section className={`${styles.panel} ${styles.frequencyPanel}`} aria-label="Safe Frequency game" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Space">
         <div className={styles.topline}>
           <div><p className={styles.eyebrow}>SAFE // SIGNAL CALIBRATION</p><h2 className={styles.heading}>Frequency Match</h2></div>
@@ -118,11 +235,11 @@ export default function SafeFrequency() {
 
         <div className={styles.statusBox}>
           <span className={styles.statusDot} aria-hidden="true" />
-          <div><p className={styles.statusTitle}>{phase === 'ready' ? 'STANDBY' : phase === 'won' ? 'UNLOCKED' : 'LIVE SIGNAL'}</p><p className={styles.statusText}>Adjust frequency and amplitude until the match reaches {MATCH_TO_ADVANCE}%.</p></div>
+          <div><p className={styles.statusTitle}>{phase === 'ready' ? 'STANDBY' : phase === 'won' ? 'UNLOCKED' : 'LIVE SIGNAL'}</p><p className={styles.statusText}>The white target drifts while you tune the orange signal. Reach {MATCH_TO_ADVANCE}% and lock it.</p></div>
         </div>
 
         <div className={styles.waveBox}>
-          <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.waveSvg} role="img" aria-label={`Target wave and live orange wave. Current match ${match} percent.`}>
+          <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={styles.waveSvg} role="img" aria-label={`Moving white target wave and orange player wave. Current match ${match} percent.`}>
             <defs>
               <pattern id="frequency-grid" width="36" height="25" patternUnits="userSpaceOnUse"><path d="M36 0H0V25" fill="none" stroke="#1b3549" strokeWidth="1" /></pattern>
               <filter id="frequency-glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="2.5" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
@@ -134,8 +251,8 @@ export default function SafeFrequency() {
             <path d={playerPath} fill="none" stroke="#fb923c" strokeWidth="3.2" strokeLinecap="round" filter="url(#frequency-glow)" />
           </svg>
           <div className={styles.waveLegend}>
-            <span className={styles.legendItem}><span className={styles.legendSwatch} /> Target</span>
-            <span className={styles.legendItem}><span className={`${styles.legendSwatch} ${styles.legendOrange}`} /> Live signal</span>
+            <span className={styles.legendItem}><span className={styles.legendSwatch} /> Moving target</span>
+            <span className={styles.legendItem}><span className={`${styles.legendSwatch} ${styles.legendOrange}`} /> Your signal</span>
           </div>
           <div className={styles.waveStats}>
             <div className={styles.statCell}><p className={styles.statLabel}>Frequency</p><p className={styles.statValue}>{player.frequency.toFixed(2)} cycles</p></div>
@@ -145,12 +262,23 @@ export default function SafeFrequency() {
         </div>
 
         <div className={styles.controlRow}>
-          <div><p className={styles.controlCaption}>Arrow-key controls</p><p className={styles.controlHelp}>← / → frequency · ↑ / ↓ amplitude · Space lock</p></div>
-          <div className={styles.arrowPad} aria-label="On-screen tuning controls">
-            <button className={styles.controlButton} type="button" onClick={() => adjust('frequency', -TUNING_STEP)} disabled={phase !== 'tuning'} aria-label="Decrease frequency">←</button>
-            <button className={styles.controlButton} type="button" onClick={() => adjust('frequency', TUNING_STEP)} disabled={phase !== 'tuning'} aria-label="Increase frequency">→</button>
-            <button className={styles.controlButton} type="button" onClick={() => adjust('amplitude', TUNING_STEP)} disabled={phase !== 'tuning'} aria-label="Increase amplitude">↑</button>
-            <button className={styles.controlButton} type="button" onClick={() => adjust('amplitude', -TUNING_STEP)} disabled={phase !== 'tuning'} aria-label="Decrease amplitude">↓</button>
+          <div><p className={styles.controlCaption}>Hold-to-tune controls</p><p className={styles.controlHelp}>← / → frequency · ↑ / ↓ amplitude · Space lock</p></div>
+          <div className={styles.arrowPad} aria-label="Hold an arrow to tune the signal">
+            {controls.map(({ direction, label, symbol }) => (
+              <button
+                key={direction}
+                className={styles.controlButton}
+                type="button"
+                onPointerDown={(event) => beginHold(direction, event)}
+                onPointerUp={(event) => stopHold(direction, event)}
+                onPointerCancel={(event) => stopHold(direction, event)}
+                onPointerLeave={(event) => stopHold(direction, event)}
+                onClick={(event) => { if (event.detail === 0) nudge(direction); }}
+                disabled={phase !== 'tuning'}
+                aria-label={`Hold to ${label.toLowerCase()}`}
+                title={`Hold to ${label.toLowerCase()}`}
+              >{symbol}</button>
+            ))}
           </div>
         </div>
 

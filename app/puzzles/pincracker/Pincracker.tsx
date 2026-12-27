@@ -34,6 +34,7 @@ interface PincrackerViewProps {
   result: GameResult | null;
   runId: number;
   durationMs: number;
+  timerStarted?: boolean;
   hideTimer?: boolean;
   compact?: boolean;
   // Interactive-only. When omitted, no Crack button is rendered and the grid
@@ -63,6 +64,7 @@ const PincrackerView: FC<PincrackerViewProps> = ({
   result,
   runId,
   durationMs,
+  timerStarted = true,
   hideTimer,
   compact,
   onCrack,
@@ -110,7 +112,7 @@ const PincrackerView: FC<PincrackerViewProps> = ({
         label: 'Crack',
         color: 'green' as const,
         callback: onCrack ?? (() => {}),
-        disabled: !onCrack || phase !== 'playing',
+        disabled: !onCrack || phase !== 'playing' || state.activeIndex < state.pin.length || state.revealing,
         pulseKey: pulseKeys?.crack,
       },
     ],
@@ -124,6 +126,7 @@ const PincrackerView: FC<PincrackerViewProps> = ({
       result={result}
       durationMs={durationMs}
       runId={runId}
+      timerStarted={timerStarted}
       statusMessage={result ? (result.won ? 'Success!' : 'Failed!') : ''}
       buttons={buttons}
       hideTimer={hideTimer}
@@ -150,6 +153,16 @@ const PincrackerView: FC<PincrackerViewProps> = ({
             isFlashing={state.revealing && index === revealedCount - 1}
           />
         ))}
+        {phase === 'playing' && !timerStarted && (
+          <p className="absolute bottom-2 left-0 right-0 text-center text-xs text-gray-400" role="status">
+            Enter a digit to start the timer.
+          </p>
+        )}
+        {phase === 'playing' && state.activeIndex < state.pin.length && timerStarted && (
+          <p className="absolute bottom-2 left-0 right-0 text-center text-xs text-gray-400" role="status">
+            Enter all {state.pin.length} digits, then select Crack.
+          </p>
+        )}
       </div>
     </GameShell>
   );
@@ -212,13 +225,14 @@ const Pincracker: FC<PincrackerProps> = ({ seed, onMatchEnd, onInput }) => {
     userRef.current = user;
   }, [user]);
 
-  const { phase, state, result, runId, submitInput } = useGameHost({
+  const { phase, state, result, runId, clockStarted, submitInput } = useGameHost({
     engine: pincrackerEngine,
     config: { pinLength: activePinLength },
     durationMs: activeTimer * 1000,
     mode,
     seed: isMatch ? seed : undefined,
     ready: isMatch || (settingsHydrated && (!isChallengeMode || challengeData != null)),
+    startOnFirstInput: true,
     onTick: () => timerBeepPlayer.play(),
     onResult: (gameResult) => {
       lastResultRef.current = gameResult;
@@ -420,6 +434,7 @@ const Pincracker: FC<PincrackerProps> = ({ seed, onMatchEnd, onInput }) => {
           result={result}
           runId={runId}
           durationMs={activeTimer * 1000}
+          timerStarted={clockStarted}
           hideTimer={isMatch}
           compact={isMatch}
           onCrack={() => submitKey('Enter')}

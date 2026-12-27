@@ -41,6 +41,7 @@ interface GameShellProps {
   score?: number;
   targetScore?: number;
   hideTimer?: boolean;
+  timerStarted?: boolean;
   className?: string;
   minHeight?: string;
   children: ReactNode;
@@ -61,6 +62,7 @@ export default function GameShell({
   score,
   targetScore,
   hideTimer,
+  timerStarted = true,
   className,
   // Lower floor on phones: mobile boards are ~250-330px tall, so a 400px
   // minimum left dead space and pushed the timer far below the game.
@@ -201,7 +203,7 @@ export default function GameShell({
               className="np-timer-fill bg-[orangered] w-full h-full will-change-transform"
               style={{
                 transformOrigin: 'left center',
-                animationPlayState: phase === 'playing' ? 'running' : 'paused',
+                animationPlayState: phase === 'playing' && timerStarted ? 'running' : 'paused',
               }}
             />
           </div>

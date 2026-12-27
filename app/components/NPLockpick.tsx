@@ -35,6 +35,7 @@ interface NPLockpickViewProps {
   result: GameResult | null;
   runId: number;
   durationMs: number;
+  timerStarted?: boolean;
   title: string;
   hideTimer?: boolean;
   compact?: boolean;
@@ -57,6 +58,7 @@ const NPLockpickView: FC<NPLockpickViewProps> = ({
   result,
   runId,
   durationMs,
+  timerStarted = true,
   title,
   hideTimer,
   compact,
@@ -104,11 +106,12 @@ const NPLockpickView: FC<NPLockpickViewProps> = ({
   return (
     <GameShell
       title={title}
-      description="Unlock each lock"
+      description="Unlock each lock — the timer starts on your first move"
       phase={phase}
       result={result}
       durationMs={durationMs}
       runId={runId}
+      timerStarted={timerStarted}
       statusMessage={
         result
           ? result.won
@@ -186,6 +189,11 @@ const NPLockpickView: FC<NPLockpickViewProps> = ({
           </svg>
         </div>
       </div>
+      {!timerStarted && phase === 'playing' && (
+        <p className="mt-2 text-center text-xs text-gray-400" role="status">
+          Rotate a ring or try to unlock it to start the timer.
+        </p>
+      )}
     </GameShell>
   );
 };
@@ -259,13 +267,14 @@ const NPLockpick: FC<NPLockpickProps> = ({
     userRef.current = user;
   }, [user]);
 
-  const { phase, state, result, runId, submitInput } = useGameHost({
+  const { phase, state, result, runId, clockStarted, submitInput } = useGameHost({
     engine: lockpickEngine,
     config: { levels: activeLevels },
     durationMs: activeTimer * 1000,
     mode,
     seed: isMatch ? seed : undefined,
     ready: isMatch || (settingsHydrated && (!isChallengeMode || challengeData != null)),
+    startOnFirstInput: true,
     onTick: () => timerBeepPlayer.play(),
     onResult: (gameResult) => {
       lastResultRef.current = gameResult;
@@ -403,6 +412,7 @@ const NPLockpick: FC<NPLockpickProps> = ({
         result={result}
         runId={runId}
         durationMs={activeTimer * 1000}
+        timerStarted={clockStarted}
         title={title}
         hideTimer={isMatch}
         compact={isMatch}

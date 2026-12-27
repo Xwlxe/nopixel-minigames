@@ -96,7 +96,7 @@ const WordMemoryView: FC<WordMemoryViewProps> = ({
           {state.round}/{state.numWords}
         </p>
         <div className="flex flex-1 items-center justify-center text-5xl">
-          <p>{currentWord}</p>
+          <p>{phase === 'won' ? 'Complete!' : currentWord}</p>
         </div>
       </div>
     </GameShell>

@@ -431,6 +431,20 @@ export default function NavigationMenu() {
               <span className="font-medium">Play 1v1</span>
             </Link>
 
+            {/* Settings is reachable from the menu so the opening shortcut can be changed without guessing it. */}
+            <Link
+              href="/settings"
+              onClick={handleLinkClick}
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 ${
+                pathname?.startsWith('/settings')
+                  ? 'bg-[#54FFA4]/20 text-[#54FFA4] border border-[#54FFA4]/50'
+                  : 'text-gray-300 hover:bg-[#1a2930] hover:text-white'
+              }`}
+            >
+              <Settings className="w-5 h-5" />
+              <span className="font-medium">Settings &amp; Controls</span>
+            </Link>
+
             {/* NoPixel 5.0 hub */}
             <Link
               href="/nopixel-5"

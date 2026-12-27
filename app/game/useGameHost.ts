@@ -27,6 +27,8 @@ interface UseGameHostArgs<State, Config, Input> {
   // 1v1 mode: no countdown expiry, no per-second tick. The match ends only on
   // engine-driven win/loss (a player completing or making a fatal mistake).
   noTimer?: boolean;
+  // Optional: let the player begin the countdown with their first accepted move.
+  startOnFirstInput?: boolean;
 }
 
 export interface GameHost<State, Input> {
@@ -34,6 +36,7 @@ export interface GameHost<State, Input> {
   state: State;
   result: GameResult | null;
   runId: number;
+  clockStarted: boolean;
   submitInput: (input: Input) => void;
   restart: () => void;
 }
@@ -50,6 +53,7 @@ export function useGameHost<State, Config, Input>({
   onResult,
   onInput,
   noTimer = false,
+  startOnFirstInput = false,
 }: UseGameHostArgs<State, Config, Input>): GameHost<State, Input> {
   // Factory, not a stateful rng — so every engine.init call below gets a
   // fresh closure. Math.random is itself stateless from our perspective
@@ -63,10 +67,13 @@ export function useGameHost<State, Config, Input>({
   const [state, setState] = useState<State>(() => engine.init(config, rngFactory()));
   const [result, setResult] = useState<GameResult | null>(null);
   const [runId, setRunId] = useState(0);
+  const startsClockImmediately = !startOnFirstInput || noTimer;
+  const [clockStarted, setClockStarted] = useState(startsClockImmediately);
 
   const stateRef = useRef(state);
   const phaseRef = useRef(phase);
   const startTimeRef = useRef(0);
+  const clockStartedRef = useRef(startsClockImmediately);
   const configRef = useRef(config);
   const rngFactoryRef = useRef(rngFactory);
   const onTickRef = useRef(onTick);
@@ -101,23 +108,34 @@ export function useGameHost<State, Config, Input>({
   const start = useCallback(() => {
     const initial = engine.init(configRef.current, rngFactoryRef.current());
     stateRef.current = initial;
+    const startClockNow = !startOnFirstInput || noTimer;
+    clockStartedRef.current = startClockNow;
+    startTimeRef.current = Date.now();
     setState(initial);
     setResult(null);
+    setClockStarted(startClockNow);
     setPhase('playing');
     setRunId((id) => id + 1);
-  }, [engine]);
+  }, [engine, noTimer, startOnFirstInput]);
 
   const submitInput = useCallback(
-    (input: Input) => {
-      if (phaseRef.current !== 'playing') return;
-      onInputRef.current?.(input);
+      (input: Input) => {
+        if (phaseRef.current !== 'playing') return;
+        // بدء العداد عند أول حركة يمنع استهلاك وقت اللعب أثناء الاستعداد.
+        if (startOnFirstInput && !noTimer && !clockStartedRef.current) {
+          clockStartedRef.current = true;
+          startTimeRef.current = Date.now();
+          setClockStarted(true);
+          setRunId((id) => id + 1);
+        }
+        onInputRef.current?.(input);
       const { state: next, outcome } = engine.applyInput(stateRef.current, input);
       stateRef.current = next;
       setState(next);
       if (outcome === 'won') endGame(true);
       else if (outcome === 'lost') endGame(false);
     },
-    [engine, endGame],
+    [engine, endGame, noTimer, startOnFirstInput],
   );
 
   // Start, and restart whenever the game becomes ready or its config changes.
@@ -129,7 +147,7 @@ export function useGameHost<State, Config, Input>({
   // Countdown: per-second tick and expiry, scoped to a single playing run.
   // Skipped in noTimer mode (1v1 is decided by engine outcomes, not the clock).
   useEffect(() => {
-    if (phase !== 'playing') return;
+    if (phase !== 'playing' || (!clockStarted && !noTimer)) return;
     startTimeRef.current = Date.now();
     if (noTimer) return;
     const expiry = setTimeout(() => endGame(false), durationMs);
@@ -138,7 +156,7 @@ export function useGameHost<State, Config, Input>({
       clearTimeout(expiry);
       clearInterval(tick);
     };
-  }, [runId, phase, durationMs, endGame, noTimer]);
+  }, [runId, phase, durationMs, endGame, noTimer, clockStarted]);
 
   // After a result: practice and failed daily challenges loop; won challenges and competitive runs end terminally.
   useEffect(() => {
@@ -151,5 +169,5 @@ export function useGameHost<State, Config, Input>({
     return () => clearTimeout(timer);
   }, [mode, phase, start]);
 
-  return { phase, state, result, runId, submitInput, restart: start };
+  return { phase, state, result, runId, clockStarted, submitInput, restart: start };
 }
